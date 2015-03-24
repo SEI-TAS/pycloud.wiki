@@ -9,5 +9,5 @@ KD-Cloudlet comprises a total of 7 GitHub projects:
 - client-lib
 - client-lib-android
 - slf-4j-android-logger
-- speech-server (Speech Recognition Server for testing based on Sphinx)
+- speech-server (Speech Recognition Server for testing based on [Sphinx](http://cmusphinx.sourceforge.net/))
 - speech-client (Speech Recognition Client for testing)
