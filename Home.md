@@ -19,35 +19,42 @@ pycloud is the Cloudlet Server component of KD-Cloudlet. The three main componen
 - Discovery Service: cloudlet broadcast mechanism based on [zeroconf](http://www.zeroconf.org) 
 
 # Packaging pycloud
+
 ## Dependencies
 The prerequisites for the machine where pycloud will be built/installed are:
 - You must be on an Ubuntu system with Virtualization enabled in the BIOS.
 - The computer must have Internet access, both for building and installing the package.
 
-To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, and python-pip installed. The command for installing dependencies is:
+To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, and python-pip installed:
 
 `$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv python-pip`
 
-Finally, the devpi server has to be installed and it has to be running when the build is executed. The following command will install it.
+Finally, the devpi server has to be installed and it has to be running when the build is executed:
 
 `$ sudo pip install -q -U devpi-server`
 
-1.2 Building the Package
+## Building the Package
 First ensure that the devpi server is running in the background.
-1
-$ devpi-server --start
- The next thing you need to do is create a GPG key to sign the package. Accept the default values when creating the key and add a real name, email address and password that will be used in later steps.
-1
-2
-$ sudo mv /dev/random /dev/chaos && sudo ln -s /dev/urandom /dev/random
-$ gpg --gen-key
+
+`$ devpi-server --start`
+
+The next step is to create a GPG key to sign the package. Accept the default values when creating the key and add a real name, email address and password that will be used in later steps.
+
+`$ sudo mv /dev/random /dev/chaos && sudo ln -s /dev/urandom /dev/random`
+
+`$ gpg --gen-key`
+
 Once your gpg key has been created, modify the pycloud/server/debian/changelog file to change the email address from "James Root <jdroot@sei.cmu.edu>" to the name/email you used to generate the GPG key.
+
 To build the package, you must execute “debuild” in the server’s directory (pycloud/server). Towards the end of the process it will ask for the passphrase that was used to generate the GPG key.
+
 NOTE: If the script stalls at "signfile" command, hit the Enter key in order to be prompted for your passphrase.
-1
-$ debuild
+
+`$ debuild`
+
 The compiled Debian package will then exist at pycloud/python-pycloud_0.1_all.deb
-2. Installation
+
+# Installation
 2.1 Installing the Package 
 To install the package, you need to run from the pycloud directory:
 1
