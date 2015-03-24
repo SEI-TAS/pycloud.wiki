@@ -20,15 +20,18 @@ pycloud is the Cloudlet Server component of KD-Cloudlet. The three main componen
 
 # Packaging pycloud
 ## Dependencies
-1 The prerequisites for the machine where pycloud will be built/installed are:
+The prerequisites for the machine where pycloud will be built/installed are:
 - You must be on an Ubuntu system with Virtualization enabled in the BIOS.
 - The computer must have Internet access, both for building and installing the package.
-2 To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, and python-pip installed. The command for installing dependencies is:
+
+To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, and python-pip installed. The command for installing dependencies is:
+
 `$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv python-pip`
 
 Finally, the devpi server has to be installed and it has to be running when the build is executed. The following command will install it.
-1
-$ sudo pip install -q -U devpi-server
+
+`$ sudo pip install -q -U devpi-server`
+
 1.2 Building the Package
 First ensure that the devpi server is running in the background.
 1
