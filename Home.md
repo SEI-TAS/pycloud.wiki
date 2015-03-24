@@ -18,18 +18,14 @@ pycloud is the Cloudlet Server component of KD-Cloudlet. The three main componen
 - Cloudlet Manager: web-based application for visualizing and managing Service VMs on a cloudlet
 - Discovery Service: cloudlet broadcast mechanism based on [zeroconf](http://www.zeroconf.org) 
 
- Packaging
-1.1 Dependencies
-Prerequisites for the machine where this software will be built/installed:
-You must be on an Ubuntu system with Virtualization enabled in the BIOS.
-The computer must have Internet access, both for building and installing the package.
-To build Pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, and python-pip installed. The command for installing dependencies is:
-1
-$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv python-pip
- You will also need the Pycloud source code which can be checked out from git if you have the correct permissions. The command below will check out the code into your current directory. NOTE: you should always use a clean clone of the repository. If you use a clone that has information, all the data inside, including VMs, will be put inside the debian package.
-1
-$ git clone ssh://git@git.ssdlab.sei.cmu.edu:~/ams/pycloud.git pycloud
- If the source code is on a drive or CD, simply unzip the file into a directory which will create a pycloud subdirectory.
+# Packaging pycloud
+## Dependencies
+1 The prerequisites for the machine where pycloud will be built/installed are:
+- You must be on an Ubuntu system with Virtualization enabled in the BIOS.
+- The computer must have Internet access, both for building and installing the package.
+2 To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, and python-pip installed. The command for installing dependencies is:
+`$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv python-pip`
+
 Finally, the devpi server has to be installed and it has to be running when the build is executed. The following command will install it.
 1
 $ sudo pip install -q -U devpi-server
