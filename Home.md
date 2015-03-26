@@ -25,11 +25,17 @@ The prerequisites for the machine where pycloud will be built/installed are:
 - You must be on an Ubuntu system with Virtualization enabled in the BIOS.
 - The computer must have Internet access, both for building and installing the package.
 
-To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, and python-pip installed:
+To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, and python-virtualenv installed:
 
-`$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv python-pip`
+`$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv`
 
-Finally, the devpi server has to be installed and it has to be running when the build is executed:
+Pip also needs to be installed. However, the default version provided by apt-get will most likely have conflicts with other installed packages, since it tends to be out of date. Therefore, it is recommended to install pip this way:
+
+`$ wget https://bootstrap.pypa.io/get-pip.py `
+
+`$ sudo -E python get-pip.py`
+
+Finally, the devpi server has to be installed (it is used to avoid potential proxy issues):
 
 `$ sudo pip install -q -U devpi-server`
 
@@ -44,15 +50,19 @@ The next step is to create a GPG key to sign the package. Accept the default val
 
 `$ gpg --gen-key`
 
-Once your gpg key has been created, modify the pycloud/server/debian/changelog file to change the email address from "James Root <jdroot@sei.cmu.edu>" to the name/email you used to generate the GPG key.
+Once your gpg key has been created, modify the pycloud/debian/changelog file to change the email address from "James Root <jdroot@sei.cmu.edu>" to the name/email you used to generate the GPG key.
 
-To build the package, you must execute “debuild” in the server’s directory (pycloud/server). Towards the end of the process it will ask for the passphrase that was used to generate the GPG key.
+To build the package, you must execute “debuild” in the server’s directory (pycloud). Towards the end of the process it will ask for the passphrase that was used to generate the GPG key.
 
 NOTE: If the script stalls at "signfile" command, hit the Enter key in order to be prompted for your passphrase.
 
 `$ debuild`
 
 The compiled Debian package will then exist at pycloud/python-pycloud_0.1_all.deb
+
+Thought this is not mandatory, the devpi server can be stopped now:
+
+`$ devpi-server --stop`
 
 # Installation
 2.1 Installing the Package 
