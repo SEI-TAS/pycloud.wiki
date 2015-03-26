@@ -37,7 +37,7 @@ Pip also needs to be installed. However, the default version provided by apt-get
 
 Finally, the devpi server has to be installed (it is used to avoid potential proxy issues):
 
-`$ sudo pip install -q -U devpi-server`
+`$ sudo -E pip install -q -U devpi-server`
 
 ## Building the Package
 First ensure that the devpi server is running in the background.
