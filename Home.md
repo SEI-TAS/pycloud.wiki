@@ -79,7 +79,7 @@ If you do not have all of the required dependencies, you will get an error messa
 
 `$ sudo apt-get -f install`
 
-If Service VM migration is going to be enabled additional configuration steps are necessary. 
+If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration]. 
 
 See Live VM Migration between Cloudlets, Section 1.5: Configuration for more details.
 2.2 Post Installation
