@@ -1,7 +1,10 @@
 # Organization-Specific Steps
-The following are configuration steps that need to be performed once on each customer that will be using cloudlets.
-Copy the /pycloud/server/tls folder from the repository to a secure server (not a cloudlet host).
-Install certtool on the secure server. To do this, execute "sudo apt-get install gnutls-bin".
+
+These configuration need to be performed once for each organization that will be using cloudlets.
+
+1 Copy the /pycloud/server/tls folder from the repository to a secure server (not a cloudlet host).
+
+2 Install certtool on the secure server. To do this, execute "sudo apt-get install gnutls-bin".
 From the copied folder, execute the script to create a network-specific Certificate Authority: "bash mkca.sh <org_name> <country> <state> <locality>". The following are the parameters for the script:
 org_name: a name which will be used to identify this organization, usually given as a domain name. I.e., sei.cmu.edu
 country: the country of the organization. I.e., USA.
