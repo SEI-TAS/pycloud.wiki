@@ -2,7 +2,7 @@
 
 These configuration need to be performed once for each organization that will be using cloudlets.
 
-1. Copy the /pycloud/server/tls folder from the repository to a secure server (not a cloudlet host).
+1. Copy the `/pycloud/server/tls` folder from the repository to a secure server (not a cloudlet host).
 
 2. Install certtool on the secure server:
 
