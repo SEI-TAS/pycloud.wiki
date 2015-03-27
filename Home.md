@@ -79,7 +79,9 @@ If you do not have all of the required dependencies, you will get an error messa
 
 `$ sudo apt-get -f install`
 
-If migration is to be used, additional configuration steps are necessary. See Live VM Migration between Cloudlets, Section 1.5: Configuration for more details.
+If Service VM migration is going to be enabled additional configuration steps are necessary. 
+
+See Live VM Migration between Cloudlets, Section 1.5: Configuration for more details.
 2.2 Post Installation
 The installation should create files/folders in four different places:
 /etc/pycloud.ini – Main configuration file for pycloud. This file specifies storage directories, MongoDB connection information, and logging.
