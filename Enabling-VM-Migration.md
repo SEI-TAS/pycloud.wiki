@@ -8,12 +8,17 @@ These configuration need to be performed once for each organization that will be
 
       `sudo apt-get install gnutls-bin`
 
-From the copied folder, execute the script to create a network-specific Certificate Authority: "bash mkca.sh <org_name> <country> <state> <locality>". The following are the parameters for the script:
-org_name: a name which will be used to identify this organization, usually given as a domain name. I.e., sei.cmu.edu
-country: the country of the organization. I.e., USA.
-state: the state of the organization. I.e., PA.
-locality: the city of the organization. I.e., Pittsburgh.
-The previous step will generate, for the CA,  a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder. Both of them will be needed in the following cloudlet-specific steps. The private key must be kept secure.
+3. From the copied folder, execute the script to create a network-specific Certificate Authority (CA): 
+
+      `bash mkca.sh <org_name> <country> <state> <locality>`
+
+   * org_name: name to identify the organization, usually a domain name, e.g., sei.cmu.edu
+   * country: country of the organization, e.g., USA.
+   * state: state of the organization, e.g., PA.
+   * locality: city of the organization, e.g., Pittsburgh.
+
+   This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the cloudlet-specific steps. The private key must be kept secure.
+
 b) Cloudlet-Specific Steps 
 The following are configuration steps that have to be performed on each Cloudlet Server to enable migration:
 Set up a bridge on the Cloudlet Server. See Standard VM Synthesis Prototype - Cloudlet Host Setup, Section II.4, for basic instructions to configure a bridge in Ubuntu.
