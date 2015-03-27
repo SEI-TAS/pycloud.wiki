@@ -16,10 +16,10 @@ KD-Cloudlet comprises a total of 7 GitHub projects:
 pycloud is the Cloudlet Server component of KD-Cloudlet. The three main components of pycloud are:
 - Cloudlet Server: runtime component that manages computation offload requests from mobile devices. It includes capabilities to provide cloudlet metadata to cloudlet clients for use in cloudlet selection algorithms.
 - Cloudlet Manager: web-based application for visualizing and managing Service VMs on a cloudlet
--- Service VM creation, edit and deletion
--- Service VM import and export
--- Service VM instance start, stop and migration
--- Cloudlet-ready app repository (i.e., app store)
+    - Service VM creation, edit and deletion
+    - Service VM import and export
+    - Service VM instance start, stop and migration
+    - Cloudlet-ready app repository (i.e., app store)
 - Discovery Service: cloudlet broadcast mechanism based on [zeroconf](http://www.zeroconf.org) 
 
 # Packaging pycloud
