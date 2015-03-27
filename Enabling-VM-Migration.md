@@ -6,7 +6,7 @@ These configuration need to be performed once for each organization that will be
 
 2. Install certtool on the secure server:
 
-`sudo apt-get install gnutls-bin`
+      `sudo apt-get install gnutls-bin`
 
 From the copied folder, execute the script to create a network-specific Certificate Authority: "bash mkca.sh <org_name> <country> <state> <locality>". The following are the parameters for the script:
 org_name: a name which will be used to identify this organization, usually given as a domain name. I.e., sei.cmu.edu
