@@ -65,13 +65,16 @@ Thought this is not mandatory, the devpi server can be stopped now:
 `$ devpi-server --stop`
 
 # Installation
-2.1 Installing the Package 
-To install the package, you need to run from the pycloud directory:
-1
-$ sudo dpkg –i python-pycloud_0.1_all.deb
-If you do not have all of the required dependencies, you will get an error message indicating missing packages. To resolve this problem, execute the following command and then re-run the installation.
-1
-$ sudo apt-get -f install
+
+## Installing the Package 
+To install the package you need to run the following command from the pycloud directory:
+
+`$ sudo dpkg –i python-pycloud_0.1_all.deb`
+
+If you do not have all of the required dependencies, you will get an error message indicating missing packages. To resolve this problem, execute the following command and then re-run the install command.
+
+`$ sudo apt-get -f install`
+
 If migration is to be used, additional configuration steps are necessary. See Live VM Migration between Cloudlets, Section 1.5: Configuration for more details.
 2.2 Post Installation
 The installation should create files/folders in four different places:
