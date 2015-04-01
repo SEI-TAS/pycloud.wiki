@@ -37,7 +37,7 @@ Pip also needs to be installed. However, the default version provided by apt-get
 
 `$ wget https://bootstrap.pypa.io/get-pip.py `
 
-`$ sudo -E python get-pip.py`
+`$ sudo -H -E python get-pip.py`
 
 Finally, the devpi server has to be installed (it is used to avoid potential proxy issues):
 
