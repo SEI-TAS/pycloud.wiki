@@ -55,13 +55,13 @@ Certificates have to be created on each Cloudlet Server to allow for migration. 
 
 5. Copy the "certs" folder and the deployment script to the cloudlet. There are two options for this:
 
-* Option A: Execute the script
+    * Option A: Execute the script
 
-`sudo bash upload_certs.sh <hostname> <host_user> <remote_location>` 
+    `sudo bash upload_certs.sh <hostname> <host_user> <remote_location>` 
 
-where hostname, host_user and remote_location ate the cloudlet, user, and the folder (any folder will work) to copy these files to.
+    where hostname, host_user and remote_location ate the cloudlet, user, and the folder (any folder will work) to copy these files to.
 
-* Option B: The "certs" subfolder can be manually copied over to a temporary folder on the cloudlet, along with the "deploy_certs.sh" script.
+    * Option B: The "certs" subfolder can be manually copied over to a temporary folder on the cloudlet, along with the "deploy_certs.sh" script.
 
 6. ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script
 
