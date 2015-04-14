@@ -65,11 +65,11 @@ Certificates have to be created on each Cloudlet Server to allow for migration. 
 
 6. ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script
 
-`sudo bash deploy_certs.sh`
+    `sudo bash deploy_certs.sh`
 
-The certificates should be moved to the correct folder and with correct permissions for libvirtd to use them. The "certs" folder used in the cloudlet host can now be deleted.
+    The certificates should be moved to the correct folder and with correct permissions for libvirtd to use them. The "certs" folder used in the cloudlet host can now be deleted.
 
-If the Cloudlet Server was running, restart it.
+7. If the Cloudlet Server was running, restart it.
 
 Notes
 
