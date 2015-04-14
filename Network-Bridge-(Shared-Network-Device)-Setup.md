@@ -1,6 +1,6 @@
 In order for the Guest VMs to be able to communicate directly with the network that the Cloudlet Host is in, a virtual network bridge has to be configured in the system. The exact process to do this depends on the operating system and distribution. Specifics are available at http://wiki.libvirt.org/page/Networking.
 
-The basic idea is to create a basic virtual newtork bridge/switch (br0) which is initially attached to the physical network card (usually eth0). When new Guest VMs are created, qemu-kvm will automatically connect them to this virtual bridge in order for them to be in the same network as the Cloudlet Host.
+The basic idea is to create a basic virtual network bridge/switch (br0) which is initially attached to the physical network card (usually eth0). When new Guest VMs are created, qemu-kvm will automatically connect them to this virtual bridge in order for them to be in the same network as the Cloudlet Host.
 
 To accomplish this, it may be enough to do the following in Ubuntu:
 
@@ -8,7 +8,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
 2. Comment out the definition of `iface eth0` if it is there.
 
-3. Add the lines indicated below, which create the virtual bridge `br0` and link the physical interface `eth0` to it.
+3. Add the lines below which create the virtual bridge `br0` and link the physical interface `eth0` to it.
 
     ```
      auto br0
@@ -28,7 +28,7 @@ These next two steps are only necessary for some versions of Ubuntu. In some ver
 
 1. If it doesn't exist, create a script file called `/etc/kvm/kvm-ifup`. If it does exist, skip the rest of these steps.
 
-2. Write this into the new file (this will link a VM to the br0 bridge previously created):
+2. Write the lines below in the new file (this will link a VM to the br0 bridge previously created):
 
     ```
     #!/bin/sh
