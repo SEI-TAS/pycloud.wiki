@@ -25,13 +25,17 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 1. Set up a bridge on the Cloudlet Server using instructions for [Network Bridge (Shared Network Device) Setup](https://github.com/SEI-AMS/pycloud/wiki/Network-Bridge-(Shared-Network-Device)-Setup).
 
-2. In /etc/group, add the user that will run the Cloudlet Manager to the sudo group, and it has to be able to sudo commands without inputting a password. Configuring the user to run sudo without a password can be done in different ways. The simplest (but less secure) one is to modify the "%sudo.." line in /etc/sudoers to add "NOPASSWD: " before the final ALL in that line. (NOTE: This is needed for two reasons:
-    * So that nmap can run correctly (to enable an ARP ping sweep).
-    * So that the Cloudlet Manager can take control of VM Images (in particular the saved state file) created by libvirtd (which runs under root to make the bridge networking work).
+2. In `/etc/group`, add the user that will run the Cloudlet Manager to the `sudo` group as it has to be able to `sudo` commands without entering a password. Configuring the user to run `sudo` without a password can be done in different ways. The simplest (but less secure) way is to modify the `%sudo...` line in `/etc/sudoers` to add `NOPASSWD: ` before the final ALL in that line. This is needed for two reasons:
 
-3. Configure Cloudlet Server to use the bridge and nmap. Modify /etc/pycloud.ini (or development.ini if developing) for the following (note that the values indicated below are also the current default values in the file):  
-    * pycloud.migration.enabled has to be set to "true" 
-    * pycloud.migration.adapter has to be set to the name of the bridge created in step 1, usually "br0"
+    * So that nmap can run correctly (to enable an ARP ping sweep)
+
+    * So that the Cloudlet Manager can take control of VM Images (in particular the saved state file) created by libvirtd (which runs under root to make the bridge networking work)
+
+3. Configure the Cloudlet Server to use the bridge and nmap. Modify `/etc/pycloud.ini` (or `development.ini` if developing). Note that the values indicated below are also the current default values in the file.  
+
+    * `pycloud.migration.enabled` has to be set to `true` 
+
+    * `pycloud.migration.adapter` has to be set to the name of the bridge created in step 1, usually `br0`
 
 4. Restart the Cloudlet Server, if it was running, to ensure that it uses the new configuration.
 
@@ -39,19 +43,19 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)) and for each cloudlet. 
 
-Certificates have to be created on each Cloudlet Server to allow for migration. Details are in  http://wiki.libvirt.org/page/TLSSetup, but scripts are provided in the repository to facilitate this process:
+Certificates have to be created on each Cloudlet Server to allow for migration. Details are in [libvirt TLS Setup](http://wiki.libvirt.org/page/TLSSetup), but scripts are provided in the repository to facilitate this process.
 
-1. Ensure that you have completed the customer-specific steps (see previous section) and are on the "tls" folder used for those steps.
+1. Ensure that you have completed the [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps) and are in the `tls` folder used in those steps.
 
 2. If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them.
 
-3. In the command line, change into the certs folder.
+3. In the command line, change to the certs folder.
 
-4. Execute the certificate creation script which will generate several certificates and key files in the subfolder 
+4. Execute the certificate creation script which will generate several certificates and key files in the `certs` subfolder 
 
-    `certs:  "sudo bash mkcerts.sh <hostname>`
+    sudo bash mkcerts.sh <hostname>
 
-    where hostname is the fully-qualified domain name of the cloudlet host.
+  where hostname is the fully-qualified domain name of the cloudlet host.
 
 5. Copy the "certs" folder and the deployment script to the cloudlet. There are two options for this:
 
