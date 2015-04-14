@@ -19,18 +19,24 @@ These configuration need to be performed once for each organization that will be
 
    This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the cloudlet-specific steps. The private key must be kept secure.
 
-b) Cloudlet-Specific Steps 
-The following are configuration steps that have to be performed on each Cloudlet Server to enable migration:
-Set up a bridge on the Cloudlet Server. See Standard VM Synthesis Prototype - Cloudlet Host Setup, Section II.4, for basic instructions to configure a bridge in Ubuntu.
-In /etc/group, add the user that will run the Cloudlet Manager to the sudo group, and it has to be able to sudo commands without inputting a password. Configuring the user to run sudo without a password can be done in different ways. The simplest (but less secure) one is to modify the "%sudo.." line in /etc/sudoers to add "NOPASSWD: " before the final ALL in that line. (NOTE: This is needed for two reasons:
-So that nmap can run correctly (to enable an ARP ping sweep).
-So that the Cloudlet Manager can take control of VM Images (in particular the saved state file) created by libvirtd (which runs under root to make the bridge networking work). )
-Configure Cloudlet Server to use the bridge and nmap. Modify /etc/pycloud.ini (or development.ini if developing) for the following (note that the values indicated below are also the current default values in the file):  
-pycloud.migration.enabled has to be set to "true" 
-pycloud.migration.adapter has to be set to the name of the bridge created in step 1, usually "br0"
-Restart the Cloudlet Server, if it was running, to ensure that it uses the new configuration.
-Log out and log back in so that the group membership changes take effect. 
-The following are configuration steps that need to be performed on the secure server where the CA files were generated (see previous section). These steps need to be performed for each cloudlet. Certificates have to be created on each Cloudlet Server to allow for migration. Details are in  http://wiki.libvirt.org/page/TLSSetup, but scripts are provided in the repository to facilitate this process:
+# Cloudlet-Specific Steps 
+
+These configuration steps have to be performed on each Cloudlet Server to enable migration:
+1. Set up a bridge on the Cloudlet Server. See Standard VM Synthesis Prototype - Cloudlet Host Setup, Section II.4, for basic instructions to configure a bridge in Ubuntu.
+
+2. In /etc/group, add the user that will run the Cloudlet Manager to the sudo group, and it has to be able to sudo commands without inputting a password. Configuring the user to run sudo without a password can be done in different ways. The simplest (but less secure) one is to modify the "%sudo.." line in /etc/sudoers to add "NOPASSWD: " before the final ALL in that line. (NOTE: This is needed for two reasons:
+    * So that nmap can run correctly (to enable an ARP ping sweep).
+    * So that the Cloudlet Manager can take control of VM Images (in particular the saved state file) created by libvirtd (which runs under root to make the bridge networking work).
+
+3. Configure Cloudlet Server to use the bridge and nmap. Modify /etc/pycloud.ini (or development.ini if developing) for the following (note that the values indicated below are also the current default values in the file):  
+    * pycloud.migration.enabled has to be set to "true" 
+    * pycloud.migration.adapter has to be set to the name of the bridge created in step 1, usually "br0"
+
+4. Restart the Cloudlet Server, if it was running, to ensure that it uses the new configuration.
+
+5. Log out and log back in so that the group membership changes take effect. 
+
+These configuration steps have to be performed on the secure server where the CA files were generated (see ). These steps need to be performed for each cloudlet. Certificates have to be created on each Cloudlet Server to allow for migration. Details are in  http://wiki.libvirt.org/page/TLSSetup, but scripts are provided in the repository to facilitate this process:
 Ensure that you have completed the customer-specific steps (see previous section) and are on the "tls" folder used for those steps.
 If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them.
 In the command line, change into this folder.
