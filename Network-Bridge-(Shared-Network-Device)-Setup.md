@@ -39,6 +39,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
  
         exit 0
         `
+
     c. Change the permissions of this file to make it executable
     
         `$sudo chmod a+rx /etc/kvm/kvm-ifup`
