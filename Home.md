@@ -81,14 +81,16 @@ If you do not have all of the required dependencies, you will get an error messa
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
 
-See Live VM Migration between Cloudlets, Section 1.5: Configuration for more details.
-2.2 Post Installation
+# Post-Installation
+
 The installation should create files/folders in four different places:
-/etc/pycloud.ini – Main configuration file for pycloud. This file specifies storage directories, MongoDB connection information, and logging.
-/usr/share/python/python-pycloud/ - Installation directory for the pycloud runtime environment. It contains the pycloud executable script (bin/pycloud) as well as all of the necessary python dependencies.
-/var/pycloud – Default directory for storing the pycloud VMs and APKs.
-/usr/bin/pycloud – Symlink to the pycloud enviroment’s pycloud executable. Placing a symlink here allows the user to simply run “$ pycloud” to start the server.
-2.3 Testing the Installation
- Execute the command pycloud from any directory. The message should indicate that the server is started, along with a PID and the URL for the cloudlet (e.g. http://127.0.0.1:9999).
-Open a browser window and go to the cloudlet manager URL which is the URL from the previous step (e.g., http://127.0.0.1:9999). 
- 
+* `/etc/pycloud.ini` – Main configuration file for pycloud. This file specifies storage directories, MongoDB connection information, and logging.
+* `/usr/share/python/python-pycloud/` - Installation directory for the pycloud runtime environment. It contains the pycloud executable script (`bin/pycloud`) as well as all of the necessary python dependencies.
+* `/var/pycloud` – Default directory for storing the pycloud VMs and APKs.
+* `/usr/bin/pycloud` – Symlink to the pycloud enviroment’s pycloud executable. Placing a symlink here allows the user to simply run `$ pycloud` to start the server.
+
+# Testing the Installation
+
+1. Execute the `pycloud` command from any directory. The message should indicate that the server is started, along with a PID and the URL for the cloudlet (e.g. http://127.0.0.1:9999).
+
+2. Open a browser window and go to the cloudlet manager URL which is the URL from the previous step (e.g., http://127.0.0.1:9999). 
