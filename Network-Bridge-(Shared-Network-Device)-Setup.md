@@ -30,14 +30,15 @@ These next two steps are only necessary for some versions of Ubuntu. In some ver
 
 2. Write this into the new file (this will link a VM to the br0 bridge previously created):
 
-`#!/bin/sh
+    ```
+    #!/bin/sh
  
-sudo /sbin/ip link set dev "$1" up
+    sudo /sbin/ip link set dev "$1" up
 
-sudo /sbin/brctl addif br0 $1
+    sudo /sbin/brctl addif br0 $1
  
-exit 0`
-
+    exit 0
+    ```
 3. Change the permissions of this file to make it executable
     
     `$sudo chmod a+rx /etc/kvm/kvm-ifup`
