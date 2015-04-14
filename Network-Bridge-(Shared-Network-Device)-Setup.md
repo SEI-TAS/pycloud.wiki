@@ -10,17 +10,19 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
 3. Add the lines indicated below, which create the virtual bridge `br0` and link the physical interface `eth0` to it.
 
-     `auto br0
+```
+     auto br0
     
-     `iface br0 inet dhcp
+     iface br0 inet dhcp
             
-         `bridge_ports eth0
+         bridge_ports eth0
        
-         `bridge_stp off
+         bridge_stp off
 
-         `bridge_fd 0
+         bridge_fd 0
        
-          `bridge_maxwait 0
+          bridge_maxwait 0
+```
 
 These next two steps are only necessary for some versions of Ubuntu. In some versions of Ubuntu (e,g, 12.10) and of qemu-kvm (e.g., 1.2.0), a script is required to start up networking for the VMs. This script is not always automatically created. To ensure that the bridge will work with the VMs in any setup, do the following:
 
