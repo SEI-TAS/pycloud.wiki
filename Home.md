@@ -70,7 +70,6 @@ Thought this is not mandatory, the devpi server can be stopped now:
 
 # Installation
 
-## Installing the Package 
 To install the package you need to run the following command from the pycloud directory:
 
 `$ sudo dpkg –i python-pycloud_0.1_all.deb`
