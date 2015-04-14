@@ -12,7 +12,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
      `auto br0`
     
-     `iface br0 inet dhcp
+     `iface br0 inet dhcp`
             
           bridge_ports eth0
        
