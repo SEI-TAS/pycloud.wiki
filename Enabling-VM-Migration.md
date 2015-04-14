@@ -47,12 +47,16 @@ Certificates have to be created on each Cloudlet Server to allow for migration. 
 
 3. In the command line, change into the certs folder.
 
-4. Execute the certificate creation script which will generate several certificates and key files in the subfolder `certs:  "sudo bash mkcerts.sh <hostname>`
+4. Execute the certificate creation script which will generate several certificates and key files in the subfolder 
+
+`certs:  "sudo bash mkcerts.sh <hostname>`
 
 where hostname is the fully-qualified domain name of the cloudlet host.
 
 5. Copy the "certs" folder and the deployment script to the cloudlet. There are two options for this:
+
 * Option A: Execute the script
+
 `sudo bash upload_certs.sh <hostname> <host_user> <remote_location>` 
 
 where hostname, host_user and remote_location ate the cloudlet, user, and the folder (any folder will work) to copy these files to.
