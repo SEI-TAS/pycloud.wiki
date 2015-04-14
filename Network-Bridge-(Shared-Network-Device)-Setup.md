@@ -1,4 +1,4 @@
-In order for the Guest VMs to be able to communicate directly with the network that the Cloudlet Host is in, a virtual network bridge has to be configured in the system. The exact process to do this depends on the operating system and distribution. Specifics are available at http://wiki.libvirt.org/page/Networking.
+In order for the Guest VMs to be able to communicate directly with the network that the Cloudlet Host is in, a virtual network bridge has to be configured in the system. The exact process to do this depends on the operating system and distribution. Specifics are available at the [libvirt Wiki: Networking](http://wiki.libvirt.org/page/Networking).
 
 The basic idea is to create a basic virtual network bridge/switch (br0) which is initially attached to the physical network card (usually eth0). When new Guest VMs are created, qemu-kvm will automatically connect them to this virtual bridge in order for them to be in the same network as the Cloudlet Host.
 
