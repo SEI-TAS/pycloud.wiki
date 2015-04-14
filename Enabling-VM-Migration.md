@@ -37,20 +37,40 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 5. Log out and log back in so that the group membership changes take effect. 
 
-These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)). These steps need to be performed for each cloudlet. Certificates have to be created on each Cloudlet Server to allow for migration. Details are in  http://wiki.libvirt.org/page/TLSSetup, but scripts are provided in the repository to facilitate this process:
-Ensure that you have completed the customer-specific steps (see previous section) and are on the "tls" folder used for those steps.
-If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them.
-In the command line, change into this folder.
-Execute the certificate creation script which will generate several certificates and key files in the subfolder "certs:  "sudo bash mkcerts.sh <hostname>" The following are the parameters you have to give to the script: 
-hostname: the fully-qualified domain name of the cloudlet host.
-Copy the "certs" folder and the deployment script to the cloudlet. There are two options for this:
-Option A: Execute the script "sudo bash upload_certs.sh <hostname> <host_user> <remote_location>", passing as parameters the hostname of the cloudlet, the user, and the folder (any folder will do) to copy these files to.
-Option B: Alternatively, the "certs" subfolder can be manually copied over to a temporary folder on the cloudlet, along with the "deploy_certs.sh" script.
-ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script. Execute "sudo bash deploy_certs.sh", and the certificates should be moved to the correct folder and with correct permissions for libvirtd to use them. The "certs" folder used in the cloudlet host can now be deleted.
+These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)) and for each cloudlet. 
+
+Certificates have to be created on each Cloudlet Server to allow for migration. Details are in  http://wiki.libvirt.org/page/TLSSetup, but scripts are provided in the repository to facilitate this process:
+
+1. Ensure that you have completed the customer-specific steps (see previous section) and are on the "tls" folder used for those steps.
+
+2. If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them.
+
+3. In the command line, change into the certs folder.
+
+4. Execute the certificate creation script which will generate several certificates and key files in the subfolder `certs:  "sudo bash mkcerts.sh <hostname>`
+
+where hostname is the fully-qualified domain name of the cloudlet host.
+
+5. Copy the "certs" folder and the deployment script to the cloudlet. There are two options for this:
+* Option A: Execute the script
+`sudo bash upload_certs.sh <hostname> <host_user> <remote_location>` 
+
+where hostname, host_user and remote_location ate the cloudlet, user, and the folder (any folder will work) to copy these files to.
+
+* Option B: The "certs" subfolder can be manually copied over to a temporary folder on the cloudlet, along with the "deploy_certs.sh" script.
+
+6. ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script
+
+`sudo bash deploy_certs.sh`
+
+The certificates should be moved to the correct folder and with correct permissions for libvirtd to use them. The "certs" folder used in the cloudlet host can now be deleted.
+
 If the Cloudlet Server was running, restart it.
-Notes:
-Strictly speaking, nmap does not need to run as root to work. However, if it doesn't, it has less chance of actually finding the IP of the VM that it is looking for, as it uses a technique more prone to firewall or network blocks. The ARP technique used when running as root is guaranteed to work almost any time (and when it doesn't, it is usually because the VM is booting up too slowly, or it has other network issues, not because of nmap failing).
-The /etc/libvirt/qemu.conf file has several interesting configuration values which should be useful in our scenario, but which have not been that useful.
-The "dynamic_ownership" parameter, which by default is on, allows libvirt-qemu to take over ownership of the disk image files it is running. If it is turned off, however, migration fails due to a permission error.
-There are parameters to configure under which user and group qemu runs when started by the system (root) libvirtd. However, this does not seem to have any effect on the ownership of the image files created through that libvirtd instance.
-In theory, it is possible to run qemu under the session libvirtd and set up a bridged mode. However, the configuration is obscure and we have not been able to make it work. 
+
+Notes
+
+* Strictly speaking, nmap does not need to run as root to work. However, if it doesn't, it has less chance of actually finding the IP of the VM that it is looking for, as it uses a technique more prone to firewall or network blocks. The ARP technique used when running as root is guaranteed to work almost any time (and when it doesn't, it is usually because the VM is booting up too slowly, or it has other network issues, not because of nmap failing).
+* The /etc/libvirt/qemu.conf file has several interesting configuration values which should be useful in our scenario, but which have not been that useful.
+    * The "dynamic_ownership" parameter, which by default is on, allows libvirt-qemu to take over ownership of the disk image files it is running. If it is turned off, however, migration fails due to a permission error.
+    * There are parameters to configure under which user and group qemu runs when started by the system (root) libvirtd. However, this does not seem to have any effect on the ownership of the image files created through that libvirtd instance.
+    * In theory, it is possible to run qemu under the session libvirtd and set up a bridged mode. However, the configuration is obscure and we have not been able to make it work. 
