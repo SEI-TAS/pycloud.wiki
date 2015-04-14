@@ -24,25 +24,25 @@ To accomplish this, it may be enough to do the following in Ubuntu:
           bridge_maxwait 0
     ```
 
-These next two steps are only necessary for some versions of Ubuntu. In some versions of Ubuntu (e,g, 12.10) and of qemu-kvm (e.g., 1.2.0), a script is required to start up networking for the VMs. This script is not always automatically created. To ensure that the bridge will work with the VMs in any setup, do the following:
+4. These next two steps are only necessary for some versions of Ubuntu**. In some versions of Ubuntu (e,g, 12.10) and of qemu-kvm (e.g., 1.2.0), a script is required to start up networking for the VMs. This script is not always automatically created. To ensure that the bridge will work with the VMs in any setup, do the following:
 
-1. If it doesn't exist, create a script file called `/etc/kvm/kvm-ifup`. If it does exist, skip the rest of these steps.
+    a. If it doesn't exist, create a script file called `/etc/kvm/kvm-ifup`. If it does exist, skip the rest of these steps.
 
-2. Write the lines below in the new file (this will link a VM to the br0 bridge previously created):
+    b. Write the lines below in the new file (this will link a VM to the br0 bridge previously created):
 
-    ```
-    #!/bin/sh
+        ```
+        #!/bin/sh
  
-    sudo /sbin/ip link set dev "$1" up
+        sudo /sbin/ip link set dev "$1" up
 
-    sudo /sbin/brctl addif br0 $1
+        sudo /sbin/brctl addif br0 $1
  
-    exit 0
-    ```
-3. Change the permissions of this file to make it executable
+        exit 0
+        ```
+    c. Change the permissions of this file to make it executable
     
-    `$sudo chmod a+rx /etc/kvm/kvm-ifup`
+        `$sudo chmod a+rx /etc/kvm/kvm-ifup`
 
-4. Finally, restart the computer.
+5. Finally, restart the computer.
 
 General information about networking in qemu-kvm can be found at http://wiki.qemu.org/Documentation/Networking, but this should not be necessary unless the Cloudlet HTTP Server is changed to start the Guest VM with different parameters. The Cloudlet HTTP Server already has the correct parameters set up to link each new Guest VM to the network bridge.
