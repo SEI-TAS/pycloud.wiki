@@ -36,7 +36,7 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 5. Log out and log back in so that the group membership changes take effect. 
 
-These configuration steps have to be performed on the secure server where the CA files were generated (see ). These steps need to be performed for each cloudlet. Certificates have to be created on each Cloudlet Server to allow for migration. Details are in  http://wiki.libvirt.org/page/TLSSetup, but scripts are provided in the repository to facilitate this process:
+These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)). These steps need to be performed for each cloudlet. Certificates have to be created on each Cloudlet Server to allow for migration. Details are in  http://wiki.libvirt.org/page/TLSSetup, but scripts are provided in the repository to facilitate this process:
 Ensure that you have completed the customer-specific steps (see previous section) and are on the "tls" folder used for those steps.
 If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them.
 In the command line, change into this folder.
