@@ -1,6 +1,6 @@
 # Organization-Specific Steps
 
-These configuration need to be performed once for each organization that will be using cloudlets.
+These configuration steps need to be performed once for each organization that will be using cloudlets.
 
 1. Copy the `/pycloud/server/tls` folder from the repository to a secure server (not a cloudlet host).
 
@@ -17,7 +17,7 @@ These configuration need to be performed once for each organization that will be
    * state: state of the organization, e.g., PA.
    * locality: city of the organization, e.g., Pittsburgh.
 
-   This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the cloudlet-specific steps. The private key must be kept secure.
+   This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the [Cloudlet=Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#cloudlet-specific-steps). The private key must be kept secure.
 
 # Cloudlet-Specific Steps 
 
