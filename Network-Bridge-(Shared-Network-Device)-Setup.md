@@ -44,4 +44,4 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
 5. Finally, restart the computer.
 
-General information about networking in qemu-kvm can be found at [QEMU Networking Documentation](http://wiki.qemu.org/Documentation/Networking), but this should not be necessary unless the Cloudlet HTTP Server is changed to start the Guest VM with different parameters. The Cloudlet HTTP Server already has the correct parameters set up to link each new Guest VM to the network bridge.
+General information about networking in qemu-kvm can be found at [QEMU Documentation/Networking](http://wiki.qemu.org/Documentation/Networking), but this should not be necessary unless the Cloudlet HTTP Server is changed to start the Guest VM with different parameters. The Cloudlet HTTP Server already has the correct parameters set up to link each new Guest VM to the network bridge.
