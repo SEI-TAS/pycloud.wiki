@@ -22,6 +22,7 @@ These configuration need to be performed once for each organization that will be
 # Cloudlet-Specific Steps 
 
 These configuration steps have to be performed on each Cloudlet Server to enable migration:
+
 1. Set up a bridge on the Cloudlet Server. See Standard VM Synthesis Prototype - Cloudlet Host Setup, Section II.4, for basic instructions to configure a bridge in Ubuntu.
 
 2. In /etc/group, add the user that will run the Cloudlet Manager to the sudo group, and it has to be able to sudo commands without inputting a password. Configuring the user to run sudo without a password can be done in different ways. The simplest (but less secure) one is to modify the "%sudo.." line in /etc/sudoers to add "NOPASSWD: " before the final ALL in that line. (NOTE: This is needed for two reasons:
