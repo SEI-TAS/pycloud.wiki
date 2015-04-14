@@ -40,7 +40,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
     c. Change the permissions of this file to make it executable
     
-        `$sudo chmod a+rx /etc/kvm/kvm-ifup`
+        $sudo chmod a+rx /etc/kvm/kvm-ifup
 
 5. Finally, restart the computer.
 
