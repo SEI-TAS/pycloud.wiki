@@ -10,7 +10,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
 3. Add the lines indicated below, which create the virtual bridge `br0` and link the physical interface `eth0` to it.
 
- `    auto br0
+     `auto br0
     
       iface br0 inet dhcp
             
