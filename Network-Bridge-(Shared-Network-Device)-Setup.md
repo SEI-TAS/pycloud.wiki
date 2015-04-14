@@ -10,15 +10,15 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
 3. Add the lines indicated below, which create the virtual bridge `br0` and link the physical interface `eht0` to it.
 
-    `auto br0
+ `   auto br0
     
-     iface br0 inet dhcp
+     iface br0 inet dhcp`
             
-         bridge_ports eth0
+         bridge_ports eth0`
        
-         bridge_stp off
+         bridge_stp off`
 
-         bridge_fd 0
+         bridge_fd 0`
        
          bridge_maxwait 0`
 
