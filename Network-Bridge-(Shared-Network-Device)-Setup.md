@@ -30,7 +30,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
     b. Write the lines below in the new file (this will link a VM to the br0 bridge previously created):
 
-        ```
+        `
         #!/bin/sh
  
         sudo /sbin/ip link set dev "$1" up
@@ -38,7 +38,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
         sudo /sbin/brctl addif br0 $1
  
         exit 0
-        ```
+        `
     c. Change the permissions of this file to make it executable
     
         `$sudo chmod a+rx /etc/kvm/kvm-ifup`
