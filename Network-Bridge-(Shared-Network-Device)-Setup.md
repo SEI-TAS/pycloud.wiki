@@ -21,7 +21,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
          bridge_fd 0
        
-          bridge_maxwait 0
+         bridge_maxwait 0
     ```
 
 4. These next two steps are only necessary for some versions of Ubuntu**. In some versions of Ubuntu (e,g, 12.10) and of qemu-kvm (e.g., 1.2.0), a script is required to start up networking for the VMs. This script is not always automatically created. To ensure that the bridge will work with the VMs in any setup, do the following:
@@ -30,7 +30,6 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
     b. Write the lines below in the new file (this will link a VM to the br0 bridge previously created):
 
-        `
         #!/bin/sh
  
         sudo /sbin/ip link set dev "$1" up
@@ -38,7 +37,6 @@ To accomplish this, it may be enough to do the following in Ubuntu:
         sudo /sbin/brctl addif br0 $1
  
         exit 0
-        `
 
     c. Change the permissions of this file to make it executable
     
