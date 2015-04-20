@@ -4,7 +4,7 @@ Cloudlets are discoverable, generic, stateless servers located in single-hop pro
 
 KD-Cloudlet comprises a total of 7 GitHub projects:
 - [pycloud](https://github.com/SEI-AMS/pycloud) (Cloudlet Server)
-- cloudlet-client (Cloudlet Client)
+- [cloudlet-client] (https://github.com/SEI-AMS/cloudlet-client/wiki) (Cloudlet Client)
 - client-lib (Java REST Client Library)
 - client-lib-android (Android Wrapper for client-lib)
 - android-logger ([SLF4J](http://slf4j.org/) Logger for Android)
