@@ -4,8 +4,8 @@ Cloudlets are discoverable, generic, stateless servers located in single-hop pro
 
 KD-Cloudlet comprises a total of 7 GitHub projects:
 - [pycloud](https://github.com/SEI-AMS/pycloud) (Cloudlet Server)
-- [cloudlet-client] (https://github.com/SEI-AMS/cloudlet-client/wiki) (Cloudlet Client)
-- [client-lib-android](https://github.com/SEI-AMS/client-lib-android/wiki) (Library for Cloudlet-Ready Apps)
+- [cloudlet-client] (https://github.com/SEI-AMS/cloudlet-client) (Cloudlet Client)
+- [client-lib-android](https://github.com/SEI-AMS/client-lib-android) (Library for Cloudlet-Ready Apps)
 - client-lib (Java REST Client Library)
 - android-logger ([SLF4J](http://slf4j.org/) Logger for Android)
 - speech-server (Test server: Speech Recognition Server based on [Sphinx](http://cmusphinx.sourceforge.net/))
