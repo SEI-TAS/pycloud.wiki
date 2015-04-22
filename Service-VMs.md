@@ -117,3 +117,25 @@ The following steps must be followed to create a new Service and its associated 
     * If all is correct, the new Service should appear in the Services list.
     * Click on the `New Service VM` button.
     * Once the instance is started, start the matching cloudlet-ready app and check that it works correctly.
+
+## Service Modification
+
+1. Access the Cloudlet Manager web app and select `Services` from the navigation bar.
+
+2. Click on the `Edit Service` button next to the Service that you want to edit.
+
+3. Change any metadata for the Service.
+
+4. If changes to the VM Image are needed, click on the `Edit Current VM Image`
+
+    * Optionally, a new VM Image could also be created from scratch here, using the `Create New VM Image` button. If this is done, follow the related steps in the previous section.
+
+    * Optionally, another existing VM Image could also be selected here. In that case, use the `Select Existing VM Image` button and enter the path of the folder with the VM.
+
+5. Perform modifications to the Service VM, if required, using procedures similar to step 7 of the previous section to create a service.
+
+6. When finished, click the `Save from Service VM` button to save the changes (or the `Discard SVM` button if you want to ignore the changes.
+
+7. If metadata was changed, click the `Save` button on the button to store those changes too.
+
+Note that as long as the interface and protocol of the server do not change (and the server is kept running), any changes to the VM Image will not affect any cloudlet-ready apps that are configured to work with this service. Changes to the Service metadata should not affect cloudlet-ready apps, except for the Service ID, which, if changed, will have to be changed on each app to allow them to find the corresponding service.
