@@ -41,3 +41,50 @@ A Service in the repository is composed of:
     * **VM State Image file (.lqs):** VM state image in the format that libvirt.save() generates when saving a memory image. The format is called Libvirt Qemu Saved (lqs) and includes both the description of the VM that was suspended, as well as the memory state of the VM. That memory state includes the running server listening on the defined port to provide the required service.
 
 A VM Image contains a Service VM that is suspended in a state in which the server is running and waiting for connections. VM Images in the repository are read-only. A copy of the disk and saved state images are created each time a client wants access to the service (if there is no shareable running Service VM available). A running Service VM is loaded from this copy which provides the service defined in its metadata. When a Service VM is created from a VM Image, it is immediately started and ready to accept incoming Service requests.
+
+# Service Management
+
+## Service Creation
+
+The following are pre-conditions for creating a Service:
+
+* Cloudlet Server is correctly installed and running on a Cloudlet Host (Details at Cloudlet Server - Pycloud).
+
+* Access to a browser is available on the Cloudlet Host so that the Cloudlet Manager can be accessed.
+
+* A base VM disk image that either has a basic OS installation, or an OS installation plus the server that is going to be used to provide the service. Image files in .raw (or .img) and .qcow2 formats should work correctly.
+The server code that is going to provide the service is either already installed on the base disk image above or is available to be installed on a new VM.
+
+The following steps must be followed to create a new Service and its associated VM Image:
+Access the Cloudlet Manager web app and select "Services" from the navigation bar.
+Click on the "Create New Service" button.
+A new page will appear in which details about the service can be added. The mandatory fields in this page are:
+Service ID: ID that will be used by Cloudlet-Ready Apps to identify the service. If a Service changes its ID, the Cloudlet-Ready Apps that use it will have to be reconfigured to map to this new ID.
+Port: Port the server will be listening on to provide access to its capabilities.
+If a full VM image does NOT exist, after adding the mandatory fields, click on the "Create New VM Image" button and proceed to Step 6. Keep in mind that a full VM image means that there are two files for the service: the disk image (.qcow2) and the VM state image (.lqs). 
+If a full VM image does exist, after adding the mandatory fields, click on the "Select Existing VM Image" button, enter the path to the folder with the VM Image, and proceed to Step 10.
+Depending on whether you have a prepared VM or not:
+ If you don't have a prepared VM yet:
+Type/paste the full path of a disk image file that can be used as a base for the VM (typically containing an installed OS).
+Select the OS that is installed on this source disk image file from the drop-down menu.
+If you have a VM prepared with a server already installed on it:
+Type/paste the full path for the disk image that contains your server on it.
+Select the OS that is installed on this disk image file. 
+Click on "Create", and wait for the message confirming the creation of a temporary Service VM to create the VM Image from.
+If your disk image did not have the server already installed on it, VNC or SSH can be used to access the Service VM and install what is required. 
+Transfer all required files for the server to the VM. This can be done downloading it through the Internet if possible, or in different ways depeding on the OS of the VM: 
+On Linux, this can be done using SSH using the "scp" command. This would allow the transfer of the server files. Where to connect to depends on the networking mode being used.
+If bridge networking is used, the SSH connection has to be done to the IP of the VM, port 22. Example to transfer a folder through scp:
+scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
+If user networking is used, a connection to localhost:PORT will have to be made (where PORT can be obtained from the Service VM Instances page, which indicates what port is mapped to internal port 22). A sample command to copy /FolderToCopy in the cloudlet to /home/cloudlet inside the VM with the SSH port mapped to 9022 is the following:
+scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
+On Windows, the files will have to be downloaded either from the Internet or from a shared folder on a server that is available on the same LAN.
+Perform any other server-specific installation procedures, if any. For specific installation steps for existing servers, see Baseline VM Synthesis Prototype - Service VM and Overlay Setup, section 3.
+If VNC is preferred, any VNC client should work. However, it has to connect to the IP of the Cloudlet Server, not of the Service VM (which can be different if the system is using bridge networking). The VNC port to use can be obtained from the Service VM Instances page.
+Start the server inside the Service VM and ensure it has some auto-start configuration, ensuring that the port that it is listening on is the same one defined as the Service port above.
+Click the "Save from Service VM" button to save the changes to a permanent VM Image.
+Click on "Save" to add the Service to the repository.
+To test the service:
+If all is correct, the new Service should appear in the Services list.
+Click on the "New Service VM" button.
+Once the instance is started, start the matching Cloudlet-Ready App and check that it works correctly.
