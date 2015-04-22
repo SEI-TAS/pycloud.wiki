@@ -59,11 +59,16 @@ The following are pre-conditions for creating a Service:
 The following steps must be followed to create a new Service and its associated VM Image:
 
 1. Access the Cloudlet Manager web app and select `Services` from the navigation bar.
-Click on the "Create New Service" button.
-A new page will appear in which details about the service can be added. The mandatory fields in this page are:
-Service ID: ID that will be used by Cloudlet-Ready Apps to identify the service. If a Service changes its ID, the Cloudlet-Ready Apps that use it will have to be reconfigured to map to this new ID.
-Port: Port the server will be listening on to provide access to its capabilities.
-If a full VM image does NOT exist, after adding the mandatory fields, click on the "Create New VM Image" button and proceed to Step 6. Keep in mind that a full VM image means that there are two files for the service: the disk image (.qcow2) and the VM state image (.lqs). 
+
+2. Click on the `Create New Service` button.
+
+3. A new page will appear in which details about the service can be added. The mandatory fields in this page are:
+
+    a. **Service ID:** ID that will be used by Cloudlet-Ready Apps to identify the service. If a Service changes its ID, the Cloudlet-Ready Apps that use it will have to be reconfigured to map to this new ID.
+
+    b. **Port:** Port the server will be listening on to provide access to its capabilities.
+
+4. If a full VM image does **NOT** exist, after adding the mandatory fields, click on the "Create New VM Image" button and proceed to Step 6. Keep in mind that a full VM image means that there are two files for the service: the disk image (.qcow2) and the VM state image (.lqs). 
 If a full VM image does exist, after adding the mandatory fields, click on the "Select Existing VM Image" button, enter the path to the folder with the VM Image, and proceed to Step 10.
 Depending on whether you have a prepared VM or not:
  If you don't have a prepared VM yet:
