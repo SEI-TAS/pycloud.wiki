@@ -54,7 +54,7 @@ The next step is to create a GPG key to sign the package. Accept the default val
 
 `$ gpg --gen-key`
 
-Once your gpg key has been created, modify the pycloud/debian/changelog file to change the email address from "James Root <jdroot@sei.cmu.edu>" to the name/email you used to generate the GPG key.
+Once your gpg key has been created, modify the pycloud/debian/changelog file to change the email address from the existing one to the name/email you used to generate the GPG key.
 
 To build the package, you must execute “debuild” in the server’s directory (pycloud). Towards the end of the process it will ask for the passphrase that was used to generate the GPG key.
 
