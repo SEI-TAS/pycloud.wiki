@@ -15,7 +15,8 @@ A Service in the repository is composed of:
 * **Service Metadata:** Information describing the service that is stored in an internal database managed by the Cloudlet Manager.
 
     * There are two mandatory fields for a Service that are required in the Service Creation process: 
-Service Id (string): unique identifier for the service; a recommendation is to use a reversed-URL string, similar to the ID used to identify Java packages
+
+        * **Service ID (string):** unique identifier for the service; a recommendation is to use a reversed-URL string, similar to the ID used to identify Java packages
 Service Port (integer): port where the server, inside the VM, will be listening for connections
 There are several optional fields:
 Version (string): version number of the service
