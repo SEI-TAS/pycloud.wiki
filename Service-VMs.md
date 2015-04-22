@@ -97,7 +97,7 @@ The following steps must be followed to create a new Service and its associated 
 
             * A sample command to copy `/FolderToCopy` in the cloudlet to `/home/cloudlet` inside the VM with the SSH port mapped to 9022 is the following:
 
-                `scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
+                `scp -P9022 -r ./FolderToCopy cloudlet@192.168.1.10:/home/cloudlet/`
 
         * On Windows, the files will have to be downloaded either from the Internet or from a shared folder on a server that is available on the same LAN.
 
