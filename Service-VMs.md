@@ -95,10 +95,12 @@ The following steps must be followed to create a new Service and its associated 
 
             * If bridge networking is used, the SSH connection has to be done to the IP of the VM, port 22. An example to transfer a folder using scp:
 
-            `scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
+                `scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
 
-If user networking is used, a connection to localhost:PORT will have to be made (where PORT can be obtained from the Service VM Instances page, which indicates what port is mapped to internal port 22). A sample command to copy /FolderToCopy in the cloudlet to /home/cloudlet inside the VM with the SSH port mapped to 9022 is the following:
-scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
+            * If user networking is used, a connection to `localhost:PORT` will have to be made (where PORT can be obtained from the Service VM Instances page, which indicates what port is mapped to internal port 22). A sample command to copy `/FolderToCopy` in the cloudlet to `/home/cloudlet` inside the VM with the SSH port mapped to 9022 is the following:
+
+                `scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
+
 On Windows, the files will have to be downloaded either from the Internet or from a shared folder on a server that is available on the same LAN.
 Perform any other server-specific installation procedures, if any. For specific installation steps for existing servers, see Baseline VM Synthesis Prototype - Service VM and Overlay Setup, section 3.
 If VNC is preferred, any VNC client should work. However, it has to connect to the IP of the Cloudlet Server, not of the Service VM (which can be different if the system is using bridge networking). The VNC port to use can be obtained from the Service VM Instances page.
