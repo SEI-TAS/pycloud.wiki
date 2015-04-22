@@ -93,11 +93,9 @@ The following steps must be followed to create a new Service and its associated 
 
         * On Linux, this can be done using SSH using the `scp` command. This would allow the transfer of the server files. Where to connect to depends on the networking mode being used.
 
-            * If bridge networking is used, the SSH connection has to be done to the IP of the VM, port 22. An example to transfer a folder using scp:
+            * The IP and port to connect to through SSH will be shown on the Service creation page.
 
-                `scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
-
-            * If user networking is used, a connection to `localhost:PORT` will have to be made (where PORT can be obtained from the Service VM Instances page, which indicates what port is mapped to internal port 22). A sample command to copy `/FolderToCopy` in the cloudlet to `/home/cloudlet` inside the VM with the SSH port mapped to 9022 is the following:
+            * A sample command to copy `/FolderToCopy` in the cloudlet to `/home/cloudlet` inside the VM with the SSH port mapped to 9022 is the following:
 
                 `scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
 
@@ -105,7 +103,7 @@ The following steps must be followed to create a new Service and its associated 
 
     * Perform any other server-specific installation procedures, if any. 
 
-    * If VNC is preferred, any VNC client should work. However, it has to connect to the IP of the Cloudlet Server, not of the Service VM (which can be different if the system is using bridge networking). The VNC port to use can be obtained from the Service VM Instances page.
+    * If VNC is preferred, any VNC client should work. However, it has to connect to the IP of the Cloudlet Server, not of the Service VM (which can be different if the system is using bridge networking). The VNC IP and port will be shown on the Service creation page.
 
 9. Start the server inside the Service VM and ensure it has some auto-start configuration, ensuring that the port that it is listening on is the same one defined as the Service port above.
 
