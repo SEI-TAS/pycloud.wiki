@@ -101,13 +101,19 @@ The following steps must be followed to create a new Service and its associated 
 
                 `scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
 
-On Windows, the files will have to be downloaded either from the Internet or from a shared folder on a server that is available on the same LAN.
-Perform any other server-specific installation procedures, if any. For specific installation steps for existing servers, see Baseline VM Synthesis Prototype - Service VM and Overlay Setup, section 3.
-If VNC is preferred, any VNC client should work. However, it has to connect to the IP of the Cloudlet Server, not of the Service VM (which can be different if the system is using bridge networking). The VNC port to use can be obtained from the Service VM Instances page.
-Start the server inside the Service VM and ensure it has some auto-start configuration, ensuring that the port that it is listening on is the same one defined as the Service port above.
-Click the "Save from Service VM" button to save the changes to a permanent VM Image.
-Click on "Save" to add the Service to the repository.
-To test the service:
-If all is correct, the new Service should appear in the Services list.
-Click on the "New Service VM" button.
-Once the instance is started, start the matching Cloudlet-Ready App and check that it works correctly.
+        * On Windows, the files will have to be downloaded either from the Internet or from a shared folder on a server that is available on the same LAN.
+
+    * Perform any other server-specific installation procedures, if any. 
+
+    * If VNC is preferred, any VNC client should work. However, it has to connect to the IP of the Cloudlet Server, not of the Service VM (which can be different if the system is using bridge networking). The VNC port to use can be obtained from the Service VM Instances page.
+
+9. Start the server inside the Service VM and ensure it has some auto-start configuration, ensuring that the port that it is listening on is the same one defined as the Service port above.
+
+10. Click the `Save from Service VM` button to save the changes to a permanent VM Image.
+
+11. Click on `Save` to add the Service to the repository.
+
+12. To test the service:
+    * If all is correct, the new Service should appear in the Services list.
+    * Click on the `New Service VM` button.
+    * Once the instance is started, start the matching cloudlet-ready app and check that it works correctly.
