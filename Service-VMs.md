@@ -53,10 +53,12 @@ The following are pre-conditions for creating a Service:
 * Access to a browser is available on the Cloudlet Host so that the Cloudlet Manager can be accessed.
 
 * A base VM disk image that either has a basic OS installation, or an OS installation plus the server that is going to be used to provide the service. Image files in .raw (or .img) and .qcow2 formats should work correctly.
-The server code that is going to provide the service is either already installed on the base disk image above or is available to be installed on a new VM.
+
+* The server code that is going to provide the service is either already installed on the base disk image above or is available to be installed on a new VM.
 
 The following steps must be followed to create a new Service and its associated VM Image:
-Access the Cloudlet Manager web app and select "Services" from the navigation bar.
+
+1. Access the Cloudlet Manager web app and select `Services` from the navigation bar.
 Click on the "Create New Service" button.
 A new page will appear in which details about the service can be added. The mandatory fields in this page are:
 Service ID: ID that will be used by Cloudlet-Ready Apps to identify the service. If a Service changes its ID, the Cloudlet-Ready Apps that use it will have to be reconfigured to map to this new ID.
