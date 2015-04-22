@@ -138,4 +138,9 @@ The following steps must be followed to create a new Service and its associated 
 
 7. If metadata was changed, click the `Save` button on the button to store those changes too.
 
-Note that as long as the interface and protocol of the server do not change (and the server is kept running), any changes to the VM Image will not affect any cloudlet-ready apps that are configured to work with this service. Changes to the Service metadata should not affect cloudlet-ready apps, except for the Service ID, which, if changed, will have to be changed on each app to allow them to find the corresponding service.
+Note that as long as the interface and protocol of the server do not change (and the server is kept running), any changes to the VM Image will not affect any cloudlet-ready apps that are configured to work with this service. Changes to the Service metadata should not affect cloudlet-ready apps, except for the Service ID, which, if changed, will have to be changed on each app to allow them to find the corresponding service (see next section).
+
+## Cloudlet-Ready Apps and Service ID Modification
+
+A Cloudlet also contains a repository of cloudlet-ready apps. This can be added to the Cloudlet through the Cloudlet Manager, selecting the `Cloudlet-Ready Apps` option and then clicking on the `Add` button. The only metadata of an app that is related to the stored services is the Service ID, which will have to be selected from the Services in the repository. These apps can be queried and downloaded by a mobile device with the Cloudlet Client app. If a Service ID changes, an app would have to be re-downloaded by a mobile device to ensure that it will be looking for the correct service.
+
