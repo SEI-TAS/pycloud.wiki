@@ -52,7 +52,7 @@ The following are pre-conditions for creating a Service:
 
 * Access to a browser is available on the Cloudlet Host so that the Cloudlet Manager can be accessed.
 
-* A base VM disk image that either has a basic OS installation, or an OS installation plus the server that is going to be used to provide the service. Image files in .raw (or .img) and .qcow2 formats should work correctly.
+* A base VM disk image that has a basic OS installation. Image files in .raw (or .img) and .qcow2 formats should work correctly.
 
 * The server code that is going to provide the service is either already installed on the base disk image above or is available to be installed on a new VM.
 
