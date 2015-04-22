@@ -95,7 +95,7 @@ The following steps must be followed to create a new Service and its associated 
 
             * If bridge networking is used, the SSH connection has to be done to the IP of the VM, port 22. An example to transfer a folder using scp:
 
-            scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
+            `scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/`
 
 If user networking is used, a connection to localhost:PORT will have to be made (where PORT can be obtained from the Service VM Instances page, which indicates what port is mapped to internal port 22). A sample command to copy /FolderToCopy in the cloudlet to /home/cloudlet inside the VM with the SSH port mapped to 9022 is the following:
 scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
