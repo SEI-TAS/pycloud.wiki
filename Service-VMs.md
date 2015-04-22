@@ -144,3 +144,23 @@ Note that as long as the interface and protocol of the server do not change (and
 
 A Cloudlet also contains a repository of cloudlet-ready apps. This can be added to the Cloudlet through the Cloudlet Manager, selecting the `Cloudlet-Ready Apps` option and then clicking on the `Add` button. The only metadata of an app that is related to the stored services is the Service ID, which will have to be selected from the Services in the repository. These apps can be queried and downloaded by a mobile device with the Cloudlet Client app. If a Service ID changes, an app would have to be re-downloaded by a mobile device to ensure that it will be looking for the correct service.
 
+#  Service Export and Import
+
+Services can be exported into a portable format from a Cloudlet Server. These exported files can later be imported into another Cloudlet Server. The exported service file format is `.csvm`, which is a `.tar.gz` file that contains a JSON file with the metadata from the Service, a two image files (disk and state) which compose the VM Image associated to the Service. Services can be exported and imported from the Cloudlet Manager.
+
+## Service Export
+
+1. Go to Cloudlet Manager, and go to the Services page.
+2. For the service that needs to be exported, click on the `Export Service` icon (blue icon on the far left).
+3. Wait several minutes until the export process finishes (a window with the text Exporting Service will be visible during this time).
+4. The exported service .csvm file will be located in the `./data/temp/export` folder. The name of the file will be the Service ID.
+
+## Service Import
+
+1. The .csvm file to import has to be locally reachable from the Cloudlet Host.
+2. Go to Cloudlet Manager, and go to the Services page.
+3. Click on the `Import a Service` button.
+4. Enter the full path for the csvm file.
+5. Wait until the import process finishes (a window with the text Importing Service will be visible during this time).
+ 
+
