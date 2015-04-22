@@ -130,7 +130,7 @@ The following steps must be followed to create a new Service and its associated 
 
     * Optionally, another existing VM Image could also be selected here. In that case, use the `Select Existing VM Image` button and enter the path of the folder with the VM.
 
-5. Perform modifications to the Service VM, if required, using procedures similar to step 7 of the previous section to create a service.
+5. Perform modifications to the Service VM, if required, using procedures similar to step 8 of the previous section to create a service.
 
 6. When finished, click the `Save from Service VM` button to save the changes (or the `Discard SVM` button if you want to ignore the changes.
 
