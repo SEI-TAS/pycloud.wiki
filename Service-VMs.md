@@ -72,19 +72,31 @@ The following steps must be followed to create a new Service and its associated 
 
 5. If a full VM image does exist, after adding the mandatory fields, click on the `Select Existing VM Image` button, enter the path to the folder with the VM Image, and proceed to Step 10.
 
-Depending on whether you have a prepared VM or not:
- If you don't have a prepared VM yet:
-Type/paste the full path of a disk image file that can be used as a base for the VM (typically containing an installed OS).
-Select the OS that is installed on this source disk image file from the drop-down menu.
-If you have a VM prepared with a server already installed on it:
-Type/paste the full path for the disk image that contains your server on it.
-Select the OS that is installed on this disk image file. 
-Click on "Create", and wait for the message confirming the creation of a temporary Service VM to create the VM Image from.
-If your disk image did not have the server already installed on it, VNC or SSH can be used to access the Service VM and install what is required. 
-Transfer all required files for the server to the VM. This can be done downloading it through the Internet if possible, or in different ways depeding on the OS of the VM: 
-On Linux, this can be done using SSH using the "scp" command. This would allow the transfer of the server files. Where to connect to depends on the networking mode being used.
-If bridge networking is used, the SSH connection has to be done to the IP of the VM, port 22. Example to transfer a folder through scp:
-scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
+6. Depending on whether you have a prepared VM or not:
+
+    * If you don't have a prepared VM yet:
+
+        * Type/paste the full path of a disk image file that can be used as a base for the VM (typically containing an installed OS).
+
+        * Select the OS that is installed on this source disk image file from the drop-down menu.
+
+    * If you have a VM prepared with a server already installed on it:
+        * Type/paste the full path for the disk image that contains your server on it.
+
+        * Select the OS that is installed on this disk image file. 
+
+7. Click on `Create` and wait for the message confirming the creation of a temporary Service VM to create the VM Image from.
+
+8. If your disk image did not have the server already installed on it, VNC or SSH can be used to access the Service VM and install what is required.
+ 
+    * Transfer all required files for the server to the VM. This can be done downloading it through the Internet if possible, or in different ways depeding on the OS of the VM: 
+
+        * On Linux, this can be done using SSH using the `scp` command. This would allow the transfer of the server files. Where to connect to depends on the networking mode being used.
+
+            * If bridge networking is used, the SSH connection has to be done to the IP of the VM, port 22. An example to transfer a folder using scp:
+
+            scp -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
+
 If user networking is used, a connection to localhost:PORT will have to be made (where PORT can be obtained from the Service VM Instances page, which indicates what port is mapped to internal port 22). A sample command to copy /FolderToCopy in the cloudlet to /home/cloudlet inside the VM with the SSH port mapped to 9022 is the following:
 scp -P9022 -r ./FolderToCopy cloudlet@localhost:/home/cloudlet/
 On Windows, the files will have to be downloaded either from the Internet or from a shared folder on a server that is available on the same LAN.
