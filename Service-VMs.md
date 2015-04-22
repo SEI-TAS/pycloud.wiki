@@ -64,9 +64,9 @@ The following steps must be followed to create a new Service and its associated 
 
 3. A new page will appear in which details about the service can be added. The mandatory fields in this page are:
 
-    a. **Service ID:** ID that will be used by cloudlet-ready apps to identify the service. If a Service changes its ID, the cloudlet-ready apps that use it will have to be reconfigured to map to this new ID.
+    * **Service ID:** ID that will be used by cloudlet-ready apps to identify the service. If a Service changes its ID, the cloudlet-ready apps that use it will have to be reconfigured to map to this new ID.
 
-    b. **Port:** Port that the server will be listening on to provide access to its capabilities.
+    * **Port:** Port that the server will be listening on to provide access to its capabilities.
 
 4. If a full VM image does **NOT** exist, after adding the mandatory fields, click on the `Create New VM Image` button and proceed to Step 6. Keep in mind that a full VM image means that there are two files for the service: the disk image (.qcow2) and the VM state image (.lqs). 
 
