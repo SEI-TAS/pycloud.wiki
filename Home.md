@@ -24,14 +24,16 @@ pycloud is the Cloudlet Server component of KD-Cloudlet. The three main componen
 
 # Packaging pycloud
 
+Last tested on March 10, 2015 with Ubuntu 14.04.2 (trusty). Building and running the system requires at least Ubuntu version 14.04.
+
 ## Dependencies
 The prerequisites for the machine where pycloud will be built/installed are:
 - You must be on an Ubuntu system with Virtualization enabled in the BIOS.
 - The computer must have Internet access, both for building and installing the package.
 
-To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, and python-virtualenv installed:
+To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, swig, libssl-dev and libbluetooth-dev installed:
 
-`$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv`
+`$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv swig libssl-dev libbluetooth-dev`
 
 Pip also needs to be installed. However, the default version provided by apt-get will most likely have conflicts with other installed packages, since it tends to be out of date. Therefore, it is recommended to install pip this way:
 
