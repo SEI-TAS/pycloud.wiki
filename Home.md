@@ -64,7 +64,7 @@ NOTE: If the script stalls at "signfile" command, hit the Enter key in order to 
 
 `$ debuild`
 
-The compiled Debian package will then exist at ../python-pycloud_0.1_all.deb (just outside the repo folder).
+The compiled Debian package will then exist at ../python-pycloud_0.x_all.deb (just outside the repo folder).
 
 Thought this is not mandatory, the devpi server can be stopped now:
 
