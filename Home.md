@@ -31,9 +31,9 @@ The prerequisites for the machine where pycloud will be built/installed are:
 - You must be on an Ubuntu system with Virtualization enabled in the BIOS.
 - The computer must have Internet access, both for building and installing the package.
 
-To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, swig, libssl-dev and libbluetooth-dev installed:
+To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, swig, libssl-dev, git and libbluetooth-dev installed:
 
-`$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv swig libssl-dev libbluetooth-dev`
+`$ sudo apt-get install devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv swig libssl-dev libbluetooth-dev git`
 
 Pip also needs to be installed. However, the default version provided by apt-get will most likely have conflicts with other installed packages, since it tends to be out of date. Therefore, it is recommended to install pip this way:
 
