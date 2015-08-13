@@ -4,7 +4,7 @@ The basic idea is to create a basic virtual network bridge/switch (br0) which is
 
 To accomplish this, it may be enough to do the following in Ubuntu:
 
-1. Open the `/etc/network/interfaces` configuration file.
+1. Open the `/etc/network/interfaces` configuration file using sudo.
 
 2. Comment out the definition of `iface eth0` if it is there.
 
