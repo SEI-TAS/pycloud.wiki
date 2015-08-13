@@ -82,13 +82,15 @@ If you do not have all of the required dependencies, you will get an error messa
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
 
-Finally, the user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs:
+The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs:
 
 `$ sudo adduser <username> kvm`
 
 `$ sudo adduser <username> libvirtd`
 
 The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect.
+
+Finally, if the adapter being used to connect to the network is not "eth0", the .ini files have to be modified (see location below), and the parameter "pycloud.network.adapter" has to be set to the adapter that is going to be connected to the network.
 
 # Post-Installation
 
