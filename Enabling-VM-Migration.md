@@ -25,21 +25,23 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 1. Set up a bridge on the Cloudlet Server using instructions for [Network Bridge (Shared Network Device) Setup](https://github.com/SEI-AMS/pycloud/wiki/Network-Bridge-(Shared-Network-Device)-Setup).
 
-2. In `/etc/group`, add the user that will run the Cloudlet Manager to the `sudo` group as it has to be able to `sudo` commands without entering a password. Configuring the user to run `sudo` without a password can be done in different ways. The simplest (but less secure) way is to modify the `%sudo...` line in `/etc/sudoers` to add `NOPASSWD: ` before the final ALL in that line. This is needed for two reasons:
+2. Ensure that the user that will be running the Cloudlet Manager is part of the `sudo` group.
+
+3. The user that will run the Cloudlet Manager has to be able to `sudo` commands without entering a password. Configuring the user to run `sudo` without a password can be done in different ways. The simplest (but less secure) way is to modify the `%sudo...` line in `/etc/sudoers` to add `NOPASSWD: ` before the final ALL in that line. This is needed for two reasons:
 
     * So that nmap can run correctly (to enable an ARP ping sweep)
 
     * So that the Cloudlet Manager can take control of VM Images (in particular the saved state file) created by libvirtd (which runs under root to make the bridge networking work)
 
-3. Configure the Cloudlet Server to use the bridge and nmap. Modify `/etc/pycloud.ini` (or `development.ini` if developing). Note that the values indicated below are also the current default values in the file.  
+4. Configure the Cloudlet Server to use the bridge and nmap. Modify `/etc/pycloud.ini` (or `development.ini` if developing). Note that the values indicated below are also the current default values in the file.  
 
     * `pycloud.migration.enabled` has to be set to `true` 
 
     * `pycloud.migration.adapter` has to be set to the name of the bridge created in step 1, usually `br0`
 
-4. Restart the Cloudlet Server, if it was running, to ensure that it uses the new configuration.
+5. Restart the Cloudlet Server, if it was running, to ensure that it uses the new configuration.
 
-5. Log out and log back in so that the group membership changes take effect. 
+6. Log out and log back in so that the group membership changes take effect. 
 
 These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)) and for each cloudlet. 
 
