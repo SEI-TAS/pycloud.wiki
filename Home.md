@@ -85,6 +85,7 @@ If Service VM migration is going to be enabled additional configuration steps ar
 Finally, the user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs:
 
 `$ sudo adduser <username> kvm`
+
 `$ sudo adduser <username> libvirtd`
 
 The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect.
