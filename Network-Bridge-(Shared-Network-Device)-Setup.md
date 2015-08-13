@@ -26,7 +26,7 @@ To accomplish this, it may be enough to do the following in Ubuntu:
 
 4. These next two steps are only necessary for some versions of Ubuntu**. In some versions of Ubuntu (e,g, 12.10) and of qemu-kvm (e.g., 1.2.0), a script is required to start up networking for the VMs. This script is not always automatically created. To ensure that the bridge will work with the VMs in any setup, do the following:
 
-    a. If it doesn't exist, create a script file called `/etc/kvm/kvm-ifup`. If it does exist, skip the rest of these steps.
+    a. If it doesn't exist, create a script file called `/etc/kvm/kvm-ifup` using sudo. If it does exist, skip the rest of these steps.
 
     b. Write the lines below in the new file (this will link a VM to the br0 bridge previously created):
 
