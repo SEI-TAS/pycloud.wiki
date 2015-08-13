@@ -33,11 +33,11 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
     * So that the Cloudlet Manager can take control of VM Images (in particular the saved state file) created by libvirtd (which runs under root to make the bridge networking work)
 
-4. Configure the Cloudlet Server to use the bridge and nmap. Modify `/etc/pycloud.ini` (or `development.ini` if developing). Note that the values indicated below are also the current default values in the file.  
+4. Configure the Cloudlet Server to use the bridge and nmap. Modify `/etc/pycloud.ini` (or `development.ini` if developing).
 
     * `pycloud.migration.enabled` has to be set to `true` 
 
-    * `pycloud.migration.adapter` has to be set to the name of the bridge created in step 1, usually `br0`
+    * `pycloud.network.adapter` has to be set to the name of the bridge created in step 1, usually `br0`
 
 5. Restart the Cloudlet Server, if it was running, to ensure that it uses the new configuration.
 
