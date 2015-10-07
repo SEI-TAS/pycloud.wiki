@@ -82,11 +82,12 @@ If you do not have all of the required dependencies, you will get an error messa
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
 
-The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs:
+The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs. It also needs to be added to the freerad and plugdev groups if it the system will use secure connections
 
 `$ sudo adduser <username> kvm`
-
 `$ sudo adduser <username> libvirtd`
+`$ sudo adduser <username> freerad`
+`$ sudo adduser <username> plugdev`
 
 The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect.
 
