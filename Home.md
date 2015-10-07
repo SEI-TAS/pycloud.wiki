@@ -70,6 +70,12 @@ Thought this is not mandatory, the devpi server can be stopped now:
 
 `$ devpi-server --stop`
 
+If you want to modify the packaging process, you can check the following resources for details on how to do it:
+* [Introduction to Debian Packaging](https://wiki.debian.org/IntroDebianPackaging)
+* [Required Debian Packaging Files](https://www.debian.org/doc/manuals/maint-guide/dreq.en.html)
+* [Optional Debian Packaging Files](https://www.debian.org/doc/manuals/maint-guide/dother.en.html)
+* [Creating a Python Package](https://docs.python.org/2/distutils/setupscript.html)
+
 # Installation
 
 To install the package you need to run the following command from the pycloud directory:
