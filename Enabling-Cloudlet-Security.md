@@ -1,10 +1,10 @@
 There are two levels of security provided by a cloudlet: Wi-Fi level authentication, authorization and encryption; and API level authentication, authorization and encryption. Both require the Bootstrapping and Pairing processes to be followed in order to work properly (see TODO). 
 
-# Wi-Fi Authentication, Authorization and Encryption
+# 1) Wi-Fi Authentication, Authorization and Encryption
 
 These configurations need to be performed BEFORE the Bootstrapping and Pairing processes are executed.
 
-## Configuring the Router
+## a) Configuring the Router
 
 The first step in configuring the network is to set up the router properly.
 
@@ -20,7 +20,7 @@ The first step in configuring the network is to set up the router properly.
 
 Conversely, setting Wi-Fi security to something other than WPA2-Enterprise will disable this type of authentication.
 
-## Configuring FreeRADIUS to work with the Router
+## b) Configuring FreeRADIUS to work with the Router
 
 The following configuration must be manually done on the Cludlet Host for the FreeRADIUS server.
 
@@ -43,7 +43,7 @@ client ROUTER_IP {
 
 3. Restart FreeRADIUS with ``sudo restart freeradius`` .
 
-# Configure Pycloud Manager
+## c) Configure Pycloud Manager
 
 1. Open the Pycloud Manager configuration file (/etc/pycloud_manager.ini in a deployment, ./development_manager.ini in a development environment).
 
@@ -51,18 +51,18 @@ client ROUTER_IP {
 
 3. If Pycloud Manager was running, restart it.
 
-# API Authentication, Authorization and Encryption
+# 2) API Authentication, Authorization and Encryption
 
-## Configure Pycloud API
+## a) Configure Pycloud API
+
+API encryption is enabled by default, so there is no need to change any configurations. To disable it, do the following:
 
 1. Open the Pycloud API configuration file (/etc/pycloud_api.ini in a deployment, ./development_api.ini in a development environment).
 
-2. Ensure that the line with the key ``pycloud.api.encrypted`` has the value ``true``.
+2. In the line with the key ``pycloud.api.encrypted`` set the value to ``false``.
 
 3. If Pycloud API was running, restart it.
 
-Conversely, changing the value of the indicated parameter to ``false`` will disable API authentication, authorization and encryption on the cloudlet.
+## b) Configure Cloudlet Client or Cloudlet Ready Apps
 
-## Configure Cloudlet Client or Cloudlet Ready Apps
-
-Cloudlet Client and Cloudlet Ready Apps that use the latest client-lib library have API security enabled by default. In order to disable API security on these applications, find and click on a menu option called "Disable API encryption". The menu option will change to "Enable API encryption" when this is done, and can therefore be used to re-enable API security.
+Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library have API security enabled by default. In order to disable API security on these applications, find and click on a menu option called "Disable API encryption". The menu option will change to "Enable API encryption" when this is done, and can therefore be used to re-enable API security.
