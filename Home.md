@@ -46,6 +46,11 @@ Finally, the devpi server has to be installed (it is used to avoid potential pro
 `$ sudo -E pip install -q -U devpi-server`
 
 ## Building the Package
+If a new version of the package is being built, its version information should be updated. This should be done in the following files:
+
+* `./debian/changelog`: Add a new entry with a format similar to the existing ones detailing the new version number and changes. (See details about this format in [changelog manual](https://www.debian.org/doc/manuals/maint-guide/dreq.en.html#changelog)).
+* `.setup.py`: change the value of the parameter `version` inside the call to `setup()`.
+
 First ensure that the devpi server is running in the background.
 
 `$ devpi-server --start`
@@ -80,7 +85,7 @@ If you want to modify the packaging process, you can check the following externa
 
 To install the package you need to run the following command from the pycloud directory:
 
-`$ sudo dpkg –i python-pycloud_0.2.0_all.deb`
+`$ sudo dpkg –i --force-overwrite python-pycloud_0.2.0_all.deb`
 
 (Change the version number to whatever the current version is).
 
