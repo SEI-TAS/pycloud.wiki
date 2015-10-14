@@ -124,14 +124,14 @@ To start the API, execute the command `pycloud-api`. The API will then be availa
 When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes above, the following process can be performed:
 
 1. Change to the user that will be used for development and running pycloud.
-1. Clone the repo from GitHub.
-1. From the command line, change folders into the ./scripts folder
+1. Clone the repo from GitHub into a folder. All paths below are relative to this folder.
+1. From the command line, change folders into the `./scripts` folder
 1. Execute the command `bash full_dev_setup.sh`
 1. Log out from your Linux user, and log back in (or restart the computer if this doesn't work)
 
 Running this script will achieve the following:
 * Install all required debian packages on the system
-* Set up a Python Virtual Environment on a new ./env subfolder, with all the required Python packages
+* Set up a Python Virtual Environment on a new `./env` subfolder, with all the required Python packages
 * Set up the discovery service
 * Set up all required permissions for the user running the script, including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
 
@@ -139,6 +139,6 @@ To start the system in the foreground, execute the following commands from the r
 * `bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
 * `bash start_dev_api.sh` to start the Pycloud API
 
-When running in development mode, all data with be stored in a new the ./data subfolder. Also, the configuration files used in this mode are ./development_manager.ini for the Manager, and ./development_api.ini for the API.
+When running in development mode, all data with be stored in a new the `./data` subfolder. Also, the configuration files used in this mode are `./development_manager.ini` for the Manager, and `./development_api.ini` for the API.
 
 To enable migration, the additional configuration steps indicated in  [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration) are still required.
