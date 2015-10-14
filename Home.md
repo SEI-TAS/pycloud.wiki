@@ -70,7 +70,7 @@ Thought this is not mandatory, the devpi server can be stopped now:
 
 `$ devpi-server --stop`
 
-If you want to modify the packaging process, you can check the following resources for details on how to do it:
+If you want to modify the packaging process, you can check the following external resources for details on how to do it:
 * [Introduction to Debian Packaging](https://wiki.debian.org/IntroDebianPackaging)
 * [Required Debian Packaging Files](https://www.debian.org/doc/manuals/maint-guide/dreq.en.html)
 * [Optional Debian Packaging Files](https://www.debian.org/doc/manuals/maint-guide/dother.en.html)
@@ -112,6 +112,31 @@ The installation should create files/folders in four different places:
 
 # Testing the Installation
 
-1. Execute the `pycloud` command from any directory. The message should indicate that the server is started, along with a PID and the URL for the cloudlet (e.g. http://127.0.0.1:9999).
+1. Execute the `pycloud-manager` command from any directory. The message should indicate that the Cloudlet Manager server is started, along with a PID and the URL for the cloudlet (e.g. http://127.0.0.1:9998).
 
-2. Open a browser window and go to the cloudlet manager URL which is the URL from the previous step (e.g., http://127.0.0.1:9999). 
+2. Open a browser window and go to the Cloudlet Manager URL which is the URL from the previous step (e.g., http://127.0.0.1:9998). The Cloudlet Manager will only be accessible locally.
+
+To start the API, execute the command `pycloud-api`. The API will then be available on port 9999. 
+
+# Development Envinronment Setup
+
+When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes above, the following process can be performed:
+
+1. Clone the repo from GitHub.
+2. From the command line, change folders into the ./scripts folder
+3. Execute the command `bash full_dev_setup.sh`
+4. Log out from your Linux user, and log back in (or restart the computer if this doesn't work)
+
+Running this script will achieve the following:
+* Install all required debian packages on the system
+* Set up a Python Virtual Environment on a new ./env subfolder, with all the required Python packages
+* Set up the discovery service
+* Set up all required permissions, including adding the user currently executing the script to groups it will need to be in to properly run pycloud
+
+To start the system in the foreground:
+* Execute `bash start_dev_manager.sh` to start the Cloudlet Manager
+* Execute `bash start_dev_api.sh` to start the Cloudlet Manager
+
+When running in development mode, all data with be stored in a new the ./data subfolder. Also, the configuration files used in this mode are ./development_manager.ini for the Manager, and ./development_api.ii for the API.
+
+To enable migration, the additional configuration steps indicated in  [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration) are still required.
