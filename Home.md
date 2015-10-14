@@ -111,7 +111,9 @@ Finally, if the adapter being used to connect to the network is not "eth0", the 
 
 Pycloud can be later uninstalled running `sudo dpkg --remove python-pycloud`.
 
-# Post-Installation
+# Using Pycloud
+
+## Post-Installation Files and Folders
 
 The installation should create files/folders in the following places:
 * `/etc/pycloud_manager.ini` – Main configuration file for pycloud Cloudlet Manager. This file specifies storage directories, MongoDB connection information, logging, and other parameters.
@@ -120,13 +122,17 @@ The installation should create files/folders in the following places:
 * `/var/pycloud` – Default directory for storing the pycloud VMs and APKs.
 * `/usr/bin/pycloud` – Symlink to the pycloud enviroment’s pycloud executables. Placing a symlink here allows the user to simply run `$ pycloud-api` to start the API, or `$ pycloud-manager` to start the Manager.
 
-# Testing the Installation
+## Starting Pycloud
 
-1. Execute the `pycloud-manager` command from any directory. The message should indicate that the Cloudlet Manager server is started, along with a PID and the URL for the cloudlet (e.g. http://127.0.0.1:9998).
+Pycloud Cloudlet Manager and API can be started in two different ways:
 
-2. Open a browser window and go to the Cloudlet Manager URL which is the URL from the previous step (e.g., http://127.0.0.1:9998). The Cloudlet Manager will only be accessible locally.
+* To run it as a service (Upstart job), type `sudo start pycloud-manager` or `sudo start pycloud-api` (to start the Manager and API, respectively). Note that these services will start automatically after each boot.
+* To run it in the foreground, ensure the service is not running with `sudo stop pycloud-manager` or `sudo stop pycloud-api`, and start it with `pycloud-manager` or `pycloud-manager` to start the API or the Manager, respectively.
 
-To start the API, execute the command `pycloud-api`. The API will then be available on port 9999. 
+## Accessing Pycloud
+
+* Pycloud Cloudlet Manager: Open a browser window and go to http://127.0.0.1:9998 to access the Cloudlet Manager. The Cloudlet Manager will only be accessible locally (that is, from the same computer it is installed on).
+* Pycloud API: the HTTP API will be available on port 9999. This will be used by the Cloudlet Client app, or another cloudlet-ready app.
 
 # Development Environment Setup
 
