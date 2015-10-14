@@ -104,11 +104,12 @@ Finally, if the adapter being used to connect to the network is not "eth0", the 
 
 # Post-Installation
 
-The installation should create files/folders in four different places:
-* `/etc/pycloud.ini` – Main configuration file for pycloud. This file specifies storage directories, MongoDB connection information, and logging.
-* `/usr/share/python/python-pycloud/` - Installation directory for the pycloud runtime environment. It contains the pycloud executable script (`bin/pycloud`) as well as all of the necessary python dependencies.
+The installation should create files/folders in the following places:
+* `/etc/pycloud_manager.ini` – Main configuration file for pycloud Cloudlet Manager. This file specifies storage directories, MongoDB connection information, logging, and other parameters.
+* `/etc/pycloud_api.ini` – Main configuration file for pycloud API. This file specifies storage directories, MongoDB connection information, logging, and other parameters.
+* `/usr/share/python/python-pycloud/` - Installation directory for the pycloud runtime environment. It contains the pycloud executable scripts (`bin/pycloud-api` and `bin/pycloud-manager`) as well as all of the necessary python dependencies.
 * `/var/pycloud` – Default directory for storing the pycloud VMs and APKs.
-* `/usr/bin/pycloud` – Symlink to the pycloud enviroment’s pycloud executable. Placing a symlink here allows the user to simply run `$ pycloud` to start the server.
+* `/usr/bin/pycloud` – Symlink to the pycloud enviroment’s pycloud executables. Placing a symlink here allows the user to simply run `$ pycloud-api` to start the API, or `$ pycloud-manager` to start the Manager.
 
 # Testing the Installation
 
