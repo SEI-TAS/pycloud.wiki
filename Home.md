@@ -80,7 +80,9 @@ If you want to modify the packaging process, you can check the following externa
 
 To install the package you need to run the following command from the pycloud directory:
 
-`$ sudo dpkg –i python-pycloud_0.1_all.deb`
+`$ sudo dpkg –i python-pycloud_0.2.0_all.deb`
+
+(Change the version number to whatever the current version is).
 
 If you do not have all of the required dependencies, you will get an error message indicating missing packages. To resolve this problem, execute the following command and then re-run the install command.
 
@@ -88,7 +90,7 @@ If you do not have all of the required dependencies, you will get an error messa
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
 
-The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs. It also needs to be added to the freerad and plugdev groups if it the system will use secure connections
+The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs. It also needs to be added to the freerad and plugdev groups if it the system will use secure connections.
 
 `$ sudo adduser <username> kvm`
 
