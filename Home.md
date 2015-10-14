@@ -50,7 +50,7 @@ First ensure that the devpi server is running in the background.
 
 `$ devpi-server --start`
 
-The next step is to create a GPG key to sign the package. Accept the default values when creating the key and add a real name, email address and password that will be used in later steps.
+The next step is to create a GPG key to sign the package. Accept the default values when creating the key and add a real name, email address and password that will be used in later steps. (NOTE: alternatively to the two commands below, you can use your already existing GPG keys if you have them. Some tips on exporting and exporting these keys: [Phil's PGP Docs](https://www.phildev.net/pgp/gpg_moving_keys.html).)
 
 `$ sudo mv /dev/random /dev/chaos && sudo ln -s /dev/urandom /dev/random`
 
