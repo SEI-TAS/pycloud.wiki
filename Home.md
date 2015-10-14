@@ -109,6 +109,8 @@ The user that is going to run pycloud will need to log-out and relog-in in order
 
 Finally, if the adapter being used to connect to the network is not "eth0", the .ini files have to be modified (see location below), and the parameter "pycloud.network.adapter" has to be set to the adapter that is going to be connected to the network.
 
+Pycloud can be later uninstalled running `sudo dpkg --remove python-pycloud`.
+
 # Post-Installation
 
 The installation should create files/folders in the following places:
