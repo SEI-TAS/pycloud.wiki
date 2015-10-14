@@ -119,7 +119,7 @@ The installation should create files/folders in the following places:
 
 To start the API, execute the command `pycloud-api`. The API will then be available on port 9999. 
 
-# Development Envinronment Setup
+# Development Environment Setup
 
 When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes above, the following process can be performed:
 
