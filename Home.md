@@ -33,6 +33,8 @@ The prerequisites for the machine where pycloud will be built/installed are:
 
 To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, swig, libssl-dev and libbluetooth-dev installed:
 
+`$ sudo apt-get update`
+
 `$ sudo apt-get install -y devscripts dh-virtualenv debhelper python-dev python-setuptools python-virtualenv swig libssl-dev libbluetooth-dev`
 
 Pip also needs to be installed. However, the default version provided by apt-get will most likely have conflicts with other installed packages, since it tends to be out of date. Therefore, it is recommended to install pip this way:
@@ -94,6 +96,7 @@ To install the package you need to run the following command from the directory 
 If you do not have all of the required dependencies, you will get an error message indicating missing packages. To resolve this problem, execute the following command and then re-run the install command.
 
 `$ sudo apt-get update`
+
 `$ sudo apt-get -f install -o Dpkg::Options::="--force-overwrite"`
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
