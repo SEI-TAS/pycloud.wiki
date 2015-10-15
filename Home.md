@@ -83,9 +83,11 @@ If you want to modify the packaging process, you can check the following externa
 
 # Installation
 
-To install the package you need to run the following command from the pycloud directory:
+Before installing, be sure to be logged-in as the user you want pycloud to run as. 
 
-`$ sudo dpkg --force-overwrite –i python-pycloud_0.2.0_all.deb`
+To install the package you need to run the following command from the directory containing the deb package:
+
+`$ sudo dpkg --force-overwrite -i python-pycloud_0.2.0_all.deb`
 
 (Change the version number to whatever the current version is).
 
@@ -94,16 +96,6 @@ If you do not have all of the required dependencies, you will get an error messa
 `$ sudo apt-get -f install -o Dpkg::Options::="--force-overwrite"`
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
-
-The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs. It also needs to be added to the freerad and plugdev groups if it the system will use secure connections.
-
-`$ sudo adduser <username> kvm`
-
-`$ sudo adduser <username> libvirtd`
-
-`$ sudo adduser <username> freerad`
-
-`$ sudo adduser <username> plugdev`
 
 The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect.
 
