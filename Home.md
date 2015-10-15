@@ -93,6 +93,7 @@ To install the package you need to run the following command from the directory 
 
 If you do not have all of the required dependencies, you will get an error message indicating missing packages. To resolve this problem, execute the following command and then re-run the install command.
 
+`$ sudo apt-get update`
 `$ sudo apt-get -f install -o Dpkg::Options::="--force-overwrite"`
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
