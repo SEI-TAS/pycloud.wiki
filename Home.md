@@ -49,7 +49,7 @@ Finally, the devpi server has to be installed (it is used to avoid potential pro
 If a new version of the package is being built, its version information should be updated. This should be done in the following files:
 
 * `./debian/changelog`: Add a new entry with a format similar to the existing ones detailing the new version number and changes. (See details about this format in [changelog manual](https://www.debian.org/doc/manuals/maint-guide/dreq.en.html#changelog)).
-* `.setup.py`: change the value of the parameter `version` inside the call to `setup()`.
+* `./setup.py`: change the value of the parameter `version` inside the call to `setup()`.
 
 First ensure that the devpi server is running in the background.
 
