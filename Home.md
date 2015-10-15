@@ -85,7 +85,7 @@ If you want to modify the packaging process, you can check the following externa
 
 To install the package you need to run the following command from the pycloud directory:
 
-`$ sudo dpkg –i --force-overwrite python-pycloud_0.2.0_all.deb`
+`$ sudo dpkg --force-overwrite –i python-pycloud_0.2.0_all.deb`
 
 (Change the version number to whatever the current version is).
 
