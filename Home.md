@@ -26,6 +26,8 @@ pycloud is the Cloudlet Server component of KD-Cloudlet. The three main componen
 
 Last tested on March 10, 2015 with Ubuntu 14.04.2 (trusty). Building and running the system requires at least Ubuntu version 14.04.
 
+NOTE: this section and the following are intended to be used when setting up a production cloudlet. If you just want to test running the pycloud server, you can follow the instructions in the "Development Environment Setup" section below.
+
 ## Dependencies
 The prerequisites for the machine where pycloud will be built/installed are:
 - You must be on an Ubuntu system with Virtualization enabled in the BIOS.
@@ -85,8 +87,6 @@ If you want to modify the packaging process, you can check the following externa
 
 # Installation
 
-Before installing, be sure to be logged-in as the user you want pycloud to run as. 
-
 To install the package you need to run the following command from the directory containing the deb package:
 
 `$ sudo dpkg --force-overwrite -i python-pycloud_0.2.0_all.deb`
@@ -100,6 +100,16 @@ If you do not have all of the required dependencies, you will get an error messa
 `$ sudo apt-get -f install -o Dpkg::Options::="--force-overwrite"`
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
+
+The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs. It also needs to be added to the freerad and plugdev groups if it the system will use secure connections.
+
+`$ sudo adduser <username> kvm`
+
+`$ sudo adduser <username> libvirtd`
+
+`$ sudo adduser <username> freerad`
+
+`$ sudo adduser <username> plugdev`
 
 The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect.
 
@@ -122,7 +132,7 @@ The installation should create files/folders in the following places:
 
 Pycloud Cloudlet Manager and API can be started in two different ways:
 
-* To run it as a service (Upstart job), type `sudo start pycloud-manager` or `sudo start pycloud-api` (to start the Manager and API, respectively). Note that these services will start automatically after each boot.
+* To run it as a service (Upstart job), type `sudo start pycloud-manager` or `sudo start pycloud-api` (to start the Manager and API, respectively). Note that these services will start automatically after each boot. NOTE: these services are currently running as root, so there may be issus when running the system in this mode. This will be fixed soon.
 * To run it in the foreground, ensure the service is not running with `sudo stop pycloud-manager` or `sudo stop pycloud-api`, and start it with `pycloud-manager` or `pycloud-manager` to start the API or the Manager, respectively.
 
 ## Accessing Pycloud
