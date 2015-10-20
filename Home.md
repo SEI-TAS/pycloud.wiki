@@ -28,7 +28,7 @@ The prerequisites for the machine where pycloud will be run in are:
 - It must be running Ubuntu 14.04 or higher
 - Virtualization must be enabled in the BIOS
 
-# Development Environment Setup
+# 1. Development Environment Setup
 
 When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes below, the following process can be performed:
 
@@ -52,13 +52,15 @@ When running in development mode, all data with be stored in a new the `./data` 
 
 To enable migration, the additional configuration steps indicated in  [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration) are still required.
 
-# Packaging pycloud
+# 2. Production Setup
+
+## Packaging pycloud
 
 NOTE: this section and the following are intended to be used when setting up a production cloudlet. If you just want to test running the pycloud server, you can follow the instructions in the "Development Environment Setup" section above.
 
 Last tested on March 10, 2015 with Ubuntu 14.04.2 (trusty). Building and running the system requires at least Ubuntu version 14.04.
 
-## Dependencies
+### Dependencies
 The prerequisites for the machine where pycloud will be built/installed are:
 - The computer must have Internet access, both for building and installing the package.
 
@@ -78,7 +80,7 @@ Finally, the devpi server has to be installed (it is used to avoid potential pro
 
 `$ sudo -E pip install -q -U devpi-server`
 
-## Building the Package
+### Building the Package
 If a new version of the package is being built, its version information should be updated. This should be done in the following files:
 
 * `./debian/changelog`: Add a new entry with a format similar to the existing ones detailing the new version number and changes. (See details about this format in [changelog manual](https://www.debian.org/doc/manuals/maint-guide/dreq.en.html#changelog)).
@@ -114,7 +116,7 @@ If you want to modify the packaging process, you can check the following externa
 * [Optional Debian Packaging Files](https://www.debian.org/doc/manuals/maint-guide/dother.en.html)
 * [Creating a Python Package](https://docs.python.org/2/distutils/setupscript.html)
 
-# Installation
+## Installation
 
 To install the package you need to run the following command from the directory containing the deb package:
 
@@ -146,8 +148,6 @@ Finally, if the adapter being used to connect to the network is not "eth0", the 
 
 Pycloud can be later uninstalled running `sudo dpkg --remove python-pycloud`.
 
-# Using Pycloud
-
 ## Post-Installation Files and Folders
 
 The installation should create files/folders in the following places:
@@ -164,7 +164,11 @@ Pycloud Cloudlet Manager and API can be started in two different ways:
 * To run it as a service (Upstart job), type `sudo start pycloud-manager` or `sudo start pycloud-api` (to start the Manager and API, respectively). Note that these services will start automatically after each boot. NOTE: these services are currently running as root, so there may be issus when running the system in this mode. This will be fixed soon.
 * To run it in the foreground, ensure the service is not running with `sudo stop pycloud-manager` or `sudo stop pycloud-api`, and start it with `pycloud-manager` or `pycloud-manager` to start the API or the Manager, respectively.
 
-## Accessing Pycloud
+# 3. Using Pycloud
 
 * Pycloud Cloudlet Manager: Open a browser window and go to http://127.0.0.1:9998 to access the Cloudlet Manager. The Cloudlet Manager will only be accessible locally (that is, from the same computer it is installed on).
 * Pycloud API: the HTTP API will be available on port 9999. This will be used by the Cloudlet Client app, or another cloudlet-ready app.
+
+In order to actually use a cloudlet, Service VMs must be created on the host. Please see [Service VMs](https://github.com/SEI-AMS/pycloud/wiki/Service-VMs) for more information on this.
+
+
