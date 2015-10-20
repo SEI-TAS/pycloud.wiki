@@ -132,23 +132,13 @@ If you do not have all of the required dependencies, you will get an error messa
 
 If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
 
-The user that is going to be running pycloud has to be added to the kvm and libvirtd groups, to get permissions to handle VMs. It also needs to be added to the freerad and plugdev groups if it the system will use secure connections.
-
-`$ sudo adduser <username> kvm`
-
-`$ sudo adduser <username> libvirtd`
-
-`$ sudo adduser <username> freerad`
-
-`$ sudo adduser <username> plugdev`
-
-The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect.
-
 Finally, if the adapter being used to connect to the network is not "eth0", the .ini files have to be modified (see location below), and the parameter "pycloud.network.adapter" has to be set to the adapter that is going to be connected to the network.
 
 Pycloud can be later uninstalled running `sudo dpkg --remove python-pycloud`.
 
 ## Post-Installation Files and Folders
+
+The installation process creates a new user called `pycloud` that is going to be running all pycloud processes.
 
 The installation should create files/folders in the following places:
 * `/etc/pycloud_manager.ini` – Main configuration file for pycloud Cloudlet Manager. This file specifies storage directories, MongoDB connection information, logging, and other parameters.
@@ -156,13 +146,13 @@ The installation should create files/folders in the following places:
 * `/usr/share/python/python-pycloud/` - Installation directory for the pycloud runtime environment. It contains the pycloud executable scripts (`bin/pycloud-api` and `bin/pycloud-manager`) as well as all of the necessary python dependencies.
 * `/var/pycloud` – Default directory for storing the pycloud VMs and APKs.
 * `/usr/bin/pycloud` – Symlink to the pycloud enviroment’s pycloud executables. Placing a symlink here allows the user to simply run `$ pycloud-api` to start the API, or `$ pycloud-manager` to start the Manager.
+* `/var/log/upstart/pycloud-manager.log` and `pycloud-api.log` – Log files where the console output of both apps is stored. 
 
 ## Starting Pycloud
 
-Pycloud Cloudlet Manager and API can be started in two different ways:
+Pycloud Cloudlet Manager and API start by default as a service (Upstart job). To start them, type `sudo start pycloud-manager` or `sudo start pycloud-api` (to start the Manager and API, respectively). These services will start automatically after each boot. In order to watch the console ouput of both apps, the log can be loaded with a command like `tail -f /var/log/upstart/pycloud-manager.log` .
 
-* To run it as a service (Upstart job), type `sudo start pycloud-manager` or `sudo start pycloud-api` (to start the Manager and API, respectively). Note that these services will start automatically after each boot. NOTE: these services are currently running as root, so there may be issus when running the system in this mode. This will be fixed soon.
-* To run it in the foreground, ensure the service is not running with `sudo stop pycloud-manager` or `sudo stop pycloud-api`, and start it with `pycloud-manager` or `pycloud-manager` to start the API or the Manager, respectively.
+It is possible, **though not recommended**, to run both apps in the foreground. First you have to ensure the service is not running with `sudo stop pycloud-manager` or `sudo stop pycloud-api`, and start it with `pycloud-manager` or `pycloud-manager` to start the API or the Manager, respectively. However, for this to work the user starting the apps has to be added to the kvm, libvirtd, freerad and plugdev groups. This can be done with the command `$ sudo adduser <username> <groupname>`. The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect. If the system has been started as a service before, it may also be necessary to change the ownership of the /var/pycloud folder and its subfolders and files to the user executing the apps (which would be needed to be turned back to the pycloud user to start the apps again as services).
 
 # 3. Using Pycloud
 
