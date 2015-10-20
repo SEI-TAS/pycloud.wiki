@@ -22,18 +22,47 @@ pycloud is the Cloudlet Server component of KD-Cloudlet. The three main componen
     - Cloudlet-ready app repository (i.e., app store)
 - Discovery Service: cloudlet broadcast mechanism based on [zeroconf](http://www.zeroconf.org) 
 
+# Prerequisites
+
+The prerequisites for the machine where pycloud will be run in are:
+- It must be running Ubuntu 14.04 or higher
+- Virtualization must be enabled in the BIOS
+
+# Development Environment Setup
+
+When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes below, the following process can be performed:
+
+1. Change to the user that will be used for development and running pycloud.
+1. Clone the repo from GitHub into a folder. All paths below are relative to this folder.
+1. From the command line, change folders into the `./scripts` folder
+1. Execute the command `bash full_dev_setup.sh`
+1. Log out from your Linux user, and log back in (or restart the computer if this doesn't work)
+
+Running this script will achieve the following:
+* Install all required debian packages on the system
+* Set up a Python Virtual Environment on a new `./env` subfolder, with all the required Python packages
+* Set up the discovery service
+* Set up all required permissions for the user running the script, including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
+
+To start the system in the foreground, execute the following commands from the root repo folder:
+* `bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
+* `bash start_dev_api.sh` to start the Pycloud API
+
+When running in development mode, all data with be stored in a new the `./data` subfolder. Also, the configuration files used in this mode are `./development_manager.ini` for the Manager, and `./development_api.ini` for the API.
+
+To enable migration, the additional configuration steps indicated in  [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration) are still required.
+
 # Packaging pycloud
+
+NOTE: this section and the following are intended to be used when setting up a production cloudlet. If you just want to test running the pycloud server, you can follow the instructions in the "Development Environment Setup" section above.
 
 Last tested on March 10, 2015 with Ubuntu 14.04.2 (trusty). Building and running the system requires at least Ubuntu version 14.04.
 
-NOTE: this section and the following are intended to be used when setting up a production cloudlet. If you just want to test running the pycloud server, you can follow the instructions in the "Development Environment Setup" section below.
-
 ## Dependencies
 The prerequisites for the machine where pycloud will be built/installed are:
-- You must be on an Ubuntu system with Virtualization enabled in the BIOS.
 - The computer must have Internet access, both for building and installing the package.
 
-To build pycloud you must have devscripts, dh-virtualenv, debhelper, python-dev, python-setuptools, python-virtualenv, swig, libssl-dev and libbluetooth-dev installed:
+To build pycloud you must have severeal packages installed, which can be achieved with the following commands:
 
 `$ sudo apt-get update`
 
@@ -139,27 +168,3 @@ Pycloud Cloudlet Manager and API can be started in two different ways:
 
 * Pycloud Cloudlet Manager: Open a browser window and go to http://127.0.0.1:9998 to access the Cloudlet Manager. The Cloudlet Manager will only be accessible locally (that is, from the same computer it is installed on).
 * Pycloud API: the HTTP API will be available on port 9999. This will be used by the Cloudlet Client app, or another cloudlet-ready app.
-
-# Development Environment Setup
-
-When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes above, the following process can be performed:
-
-1. Change to the user that will be used for development and running pycloud.
-1. Clone the repo from GitHub into a folder. All paths below are relative to this folder.
-1. From the command line, change folders into the `./scripts` folder
-1. Execute the command `bash full_dev_setup.sh`
-1. Log out from your Linux user, and log back in (or restart the computer if this doesn't work)
-
-Running this script will achieve the following:
-* Install all required debian packages on the system
-* Set up a Python Virtual Environment on a new `./env` subfolder, with all the required Python packages
-* Set up the discovery service
-* Set up all required permissions for the user running the script, including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
-
-To start the system in the foreground, execute the following commands from the root repo folder:
-* `bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
-* `bash start_dev_api.sh` to start the Pycloud API
-
-When running in development mode, all data with be stored in a new the `./data` subfolder. Also, the configuration files used in this mode are `./development_manager.ini` for the Manager, and `./development_api.ini` for the API.
-
-To enable migration, the additional configuration steps indicated in  [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration) are still required.
