@@ -50,7 +50,9 @@ To start the system in the foreground, execute the following commands from the r
 
 When running in development mode, all data with be stored in a new the `./data` subfolder. Also, the configuration files used in this mode are `./development_manager.ini` for the Manager, and `./development_api.ini` for the API.
 
-To enable migration, the additional configuration steps indicated in  [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration) are still required.
+To enable migration, the additional configuration steps indicated in  [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration) are required.
+
+To enable security, the additional configuration steps indicated in [Enabling Cloudlet Security](https://github.com/SEI-AMS/pycloud/wiki/Enabling-Cloudlet-Security) are required.
 
 # 2. Production Setup
 
@@ -130,7 +132,9 @@ If you do not have all of the required dependencies, you will get an error messa
 
 `$ sudo apt-get -f install -o Dpkg::Options::="--force-overwrite"`
 
-If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration). 
+If Service VM migration is going to be enabled additional configuration steps are necessary: [Enabling VM Migration](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration).
+
+To enable security, the additional configuration steps indicated in [Enabling Cloudlet Security](https://github.com/SEI-AMS/pycloud/wiki/Enabling-Cloudlet-Security) are required. 
 
 Finally, if the adapter being used to connect to the network is not "eth0", the .ini files have to be modified (see location below), and the parameter "pycloud.network.adapter" has to be set to the adapter that is going to be connected to the network.
 
