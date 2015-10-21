@@ -1,5 +1,7 @@
 There are two levels of security provided by a cloudlet: Wi-Fi level authentication, authorization and encryption; and API level authentication, authorization and encryption. Both require the Bootstrapping and Pairing processes to be followed in order to work properly (see TODO). 
 
+Cloudlet Manager also has the possibility of requiring authentication to work.
+
 # 1) Wi-Fi Authentication, Authorization and Encryption
 
 These configurations need to be performed BEFORE the Bootstrapping and Pairing processes are executed.
@@ -66,3 +68,13 @@ API encryption is disabled by default. In order for it to work, the Bootstrappin
 ## b) Configure Cloudlet Client or Cloudlet Ready Apps
 
 Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library support API security but have it disabled by default. In order to enable API security on these applications, find and click on a menu option called "Enable API encryption". The menu option will change to "Disable API encryption" when this is done, and can therefore be used to disable API security again.
+
+# 3) Cloudlet Manager Authentication
+
+To enable authentication for the Cloudlet Manager, which is disabled by default, do the following:
+
+1. Open the Pycloud Cloudlet Manager configuration file (/etc/pycloud_manager.ini in a deployment, ./development_manager.ini in a development environment).
+
+2. In the line with the key ``pycloud.auth.enabled`` set the value to ``true``.
+
+3. If Pycloud Cloudlet Manager was running, restart it.
