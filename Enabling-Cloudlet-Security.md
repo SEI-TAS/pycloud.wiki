@@ -55,14 +55,14 @@ client ROUTER_IP {
 
 ## a) Configure Pycloud API
 
-API encryption is enabled by default, so there is no need to change any configurations. To disable it, do the following:
+API encryption is disabled by default. In order for it to work, the Bootstrapping and Pairing processes have to be followed first to set up the encryption keys (see TODO). To enable it, do the following:
 
 1. Open the Pycloud API configuration file (/etc/pycloud_api.ini in a deployment, ./development_api.ini in a development environment).
 
-2. In the line with the key ``pycloud.api.encrypted`` set the value to ``false``.
+2. In the line with the key ``pycloud.api.encrypted`` set the value to ``true``.
 
 3. If Pycloud API was running, restart it.
 
 ## b) Configure Cloudlet Client or Cloudlet Ready Apps
 
-Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library have API security enabled by default. In order to disable API security on these applications, find and click on a menu option called "Disable API encryption". The menu option will change to "Enable API encryption" when this is done, and can therefore be used to re-enable API security.
+Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library support API security but have it disabled by default. In order to enable API security on these applications, find and click on a menu option called "Enable API encryption". The menu option will change to "Disable API encryption" when this is done, and can therefore be used to disable API security again.
