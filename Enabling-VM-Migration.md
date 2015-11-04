@@ -35,7 +35,7 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 4. Configure the Cloudlet Server to use the bridge and nmap. Modify `/etc/pycloud.ini` (or `development.ini` if developing).
 
-    * `pycloud.migration.enabled` has to be set to `true` 
+    * `pycloud.network.bridege_enabled` has to be set to `true` 
 
     * `pycloud.network.adapter` has to be set to the name of the bridge created in step 1, usually `br0`
 
