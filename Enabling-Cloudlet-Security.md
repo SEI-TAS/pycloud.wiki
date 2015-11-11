@@ -61,9 +61,13 @@ API encryption is disabled by default. In order for it to work, the Bootstrappin
 
 1. Open the Pycloud API configuration file (/etc/pycloud_api.ini in a deployment, ./development_api.ini in a development environment).
 
-2. In the line with the key ``pycloud.api.encrypted`` set the value to ``true``.
+1. In the line with the key ``pycloud.api.encrypted`` set the value to ``true``.
 
-3. If Pycloud API was running, restart it.
+1. Open the cloudlet.service file located at /etc/avahi/services folder.
+
+1. Modify the ``encryption=disabled`` value to be ``encryption=enabled``
+
+1. If Pycloud API was running, restart it.
 
 ## b) Configure Cloudlet Client or Cloudlet Ready Apps
 
