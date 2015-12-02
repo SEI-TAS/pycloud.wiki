@@ -12,27 +12,27 @@ The first step in configuring the network is to set up the router properly.
 
 1. Enable WPA2-Enterprise security. The exact way of doing this depends on the router's web interface.
 
-2. While enabling WPA2-Enterprise, parameters to configure the RADIUS server will be presented. The following is the way to configure said parameters:
+2. While enabling WPA2-Enterprise, parameters to configure the RADIUS server will be presented. The following is the way to configure these parameters:
 
-   * **RADIUS Server IP address**: input here the IP address of the Cloudlet Host machine.
-   * **RADIUS Server port**: you can leave the default port, which is 1812.
-   * **RADIUS shared secret**: you can choose any password you like, but remember it since this is a password that has to be configured on the FreeRADIUS server as well. 
+   * **RADIUS Server IP address**: IP address of the Cloudlet Host machine.
+   * **RADIUS Server port**: you can accept the default port, which is 1812.
+   * **RADIUS shared secret**: you can choose any password you like, but you have to remember it because it has to be used as the password to configure the FreeRADIUS server as well. 
 
-3. Reboot the router to ensure the configuration is applied.
+3. Reboot the router to ensure that the configuration is applied.
 
-Conversely, setting Wi-Fi security to something other than WPA2-Enterprise will disable this type of authentication.
+keep in mind that setting Wi-Fi security to something other than WPA2-Enterprise will disable this type of authentication.
 
 ## b) Configuring FreeRADIUS to work with the Router
 
-The following configuration must be manually done on the Cludlet Host for the FreeRADIUS server.
+The following configuration must be done manually on the Cloudlet Host for the FreeRADIUS server.
 
 1. Open the /etc/freeradius/clients.conf file for editing.
 
-2. Add anywhere on the file the following configuration entry:
+2. Add the following configuration entry anywhere in the file:
 
    ```
 client ROUTER_IP {
-\t secret		= RADIUS_SHARED_SECRET
+\t secret	= RADIUS_SHARED_SECRET
 \t shortname	= cloudlet-router
 }
 ```
@@ -47,7 +47,7 @@ client ROUTER_IP {
 
 ## c) Configure Pycloud Manager
 
-1. Open the Pycloud Manager configuration file (/etc/pycloud_manager.ini in a deployment, ./development_manager.ini in a development environment).
+1. Open the Pycloud Manager configuration file (/etc/pycloud_manager.ini in the deployment environment or ./development_manager.ini in a development environment).
 
 2. In the line with the key ``pycloud.pairing.ssid`` set the value to the SSID of the router.
 
@@ -59,7 +59,7 @@ client ROUTER_IP {
 
 API encryption is disabled by default. In order for it to work, the Bootstrapping and Pairing processes have to be followed first to set up the encryption keys (see TODO). To enable it, do the following:
 
-1. Open the Pycloud API configuration file (/etc/pycloud_api.ini in a deployment, ./development_api.ini in a development environment).
+1. Open the Pycloud API configuration file (/etc/pycloud_api.ini in a deployment environment, or ./development_api.ini in a development environment).
 
 1. In the line with the key ``pycloud.api.encrypted`` set the value to ``true``.
 
@@ -71,13 +71,13 @@ API encryption is disabled by default. In order for it to work, the Bootstrappin
 
 ## b) Configure Cloudlet Client or Cloudlet Ready Apps
 
-Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library support API security but have it disabled by default. In order to enable API security on these applications, find and click on a menu option called "Enable API encryption". The menu option will change to "Disable API encryption" when this is done, and can therefore be used to disable API security again.
+Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library support API security but they have it disabled by default. In order to enable API security on these applications, find and click on a menu option called "Enable API encryption". The menu option will change to "Disable API encryption" when this is done, and can therefore be used to disable API security again.
 
 # 3) Cloudlet Manager Authentication
 
 To enable authentication for the Cloudlet Manager, which is disabled by default, do the following:
 
-1. Open the Pycloud Cloudlet Manager configuration file (/etc/pycloud_manager.ini in a deployment, ./development_manager.ini in a development environment).
+1. Open the Pycloud Cloudlet Manager configuration file (/etc/pycloud_manager.ini in a deployment environment, or ./development_manager.ini in a development environment).
 
 2. In the line with the key ``pycloud.auth.enabled`` set the value to ``true``.
 
