@@ -6,7 +6,7 @@ Cloudlet Manager also has the possibility of requiring authentication to work.
 
 These configurations need to be performed BEFORE the Bootstrapping and Pairing processes are executed.
 
-## a) Configuring the Router
+## Configuring the Router
 
 The first step in configuring the network is to set up the router properly.
 
@@ -45,7 +45,7 @@ client ROUTER_IP {
 
 3. Restart FreeRADIUS with ``sudo restart freeradius`` .
 
-## c) Configure Pycloud Manager
+## Configure Pycloud Manager
 
 1. Open the Pycloud Manager configuration file (/etc/pycloud_manager.ini in the deployment environment or ./development_manager.ini in a development environment).
 
@@ -55,7 +55,7 @@ client ROUTER_IP {
 
 # API Authentication, Authorization and Encryption
 
-## a) Configure Pycloud API
+## Configure Pycloud API
 
 API encryption is disabled by default. In order for it to work, the Bootstrapping and Pairing processes have to be followed first to set up the encryption keys (see TODO). To enable it, do the following:
 
@@ -69,11 +69,11 @@ API encryption is disabled by default. In order for it to work, the Bootstrappin
 
 1. If Pycloud API was running, restart it.
 
-## b) Configure Cloudlet Client or Cloudlet Ready Apps
+## Configure Cloudlet Client or Cloudlet Ready Apps
 
 Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library support API security but they have it disabled by default. In order to enable API security on these applications, find and click on a menu option called "Enable API encryption". The menu option will change to "Disable API encryption" when this is done, and can therefore be used to disable API security again.
 
-# 3) Cloudlet Manager Authentication
+# Cloudlet Manager Authentication
 
 To enable authentication for the Cloudlet Manager, which is disabled by default, do the following:
 
