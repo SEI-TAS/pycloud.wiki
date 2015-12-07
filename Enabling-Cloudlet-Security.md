@@ -10,7 +10,7 @@ An alternative is to use Identity-Based Encryption (IBE). In IBE, public keys ar
 
 The advantage of using IBE with cloudlets is that it is a better fit for key generation and exchange in disconnected environments because (1) it does not require prior exchange of credentials, and (2) the the Android ID for the device can be used as the arbitrary data string in the IBE process. This also facilitates identity migration as Service VMs migrate to other cloudlets.
 
-Because the IBE code falls under a different license agreement it cannot be distributed with the KD-Cloudlet code. If you are interested in using IBE you will have to download and build the IBE according to the instructions in 
+Because the IBE code falls under a different license agreement it cannot be distributed with the KD-Cloudlet code. If you are interested in using IBE you will have to download and build the IBE according to the instructions in [IBE Library Setup](https://github.com/SEI-AMS/pycloud/wiki/IBE-Library-Setup).
 
 # Wi-Fi Authentication, Authorization and Encryption
 
