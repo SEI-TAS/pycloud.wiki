@@ -2,6 +2,16 @@ There are two levels of security provided by a cloudlet: Wi-Fi-level authenticat
 
 Cloudlet Manager also has the possibility of requiring authentication to work.
 
+# Setting Credential and Key Generation Algorithms
+
+By default, the system is set to use Secret Key Encryption (SKE) for the generation of credential and keys to be used in the Wi-Fi- and API-level authentication, authorization and encryption. SKE is a library based on OpenSSL. 
+
+An alternative is to use Identity-Based Encryption (IBE). In IBE, public keys are based on arbitrary identifiers such as (1) any personal information, such as an email address, photo, phone number, postal address, (2) any terms and conditions, such as a policy, time, role, (3) anything relative to a particular entity such as domain name or IP address. Corresponding private keys are derived, at any time, by a trusted private key generator (PKG) or Key Generation Center (KGC). In summary, the public key is derived from an arbitrary data string, and the corresponding private key is created by binding this string with with the PKG private key (also called master secret). 
+
+The advantage of using IBE with cloudlets is that it is a better fit for key generation and exchange in disconnected environments because (1) it does not require prior exchange of credentials, and (2) the the Android ID for the device can be used as the arbitrary data string in the IBE process. This also facilitates identity migration as Service VMs migrate to other cloudlets.
+
+Because the IBE code falls under a different license agreement it cannot be distributed with the KD-Cloudlet code. If you are interested in using IBE you will have to download and build the IBE according to the instructions in 
+
 # Wi-Fi Authentication, Authorization and Encryption
 
 These configurations need to be performed BEFORE the Bootstrapping and Pairing processes are executed.
