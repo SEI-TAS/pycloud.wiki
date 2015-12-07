@@ -2,7 +2,7 @@ There are two levels of security provided by a cloudlet: Wi-Fi-level authenticat
 
 Cloudlet Manager also has the possibility of requiring authentication to work.
 
-# 1) Wi-Fi Authentication, Authorization and Encryption
+# Wi-Fi Authentication, Authorization and Encryption
 
 These configurations need to be performed BEFORE the Bootstrapping and Pairing processes are executed.
 
@@ -22,7 +22,7 @@ The first step in configuring the network is to set up the router properly.
 
 keep in mind that setting Wi-Fi security to something other than WPA2-Enterprise will disable this type of authentication.
 
-## b) Configuring FreeRADIUS to work with the Router
+## Configuring FreeRADIUS to work with the Router
 
 The following configuration must be done manually on the Cloudlet Host for the FreeRADIUS server.
 
@@ -53,7 +53,7 @@ client ROUTER_IP {
 
 3. If Pycloud Manager was running, restart it.
 
-# 2) API Authentication, Authorization and Encryption
+# API Authentication, Authorization and Encryption
 
 ## a) Configure Pycloud API
 
