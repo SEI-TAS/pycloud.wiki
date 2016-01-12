@@ -8,4 +8,4 @@ The IBE Library requires two dependencies on Linux.  The first is libssl shared 
 
 After the dependencies are installed, simply cd to the IBE directory and type "make".  You may need to update paths in the Makefile or your LD_LIBRARY_PATH, depending on your Linux version and distribution.  There will be warnings from gcc, which can be ignored.
 
-After the binaries have been compiled, please follow the instructions at [https://github.com/SEI-AMS/pycloud/wiki/IBE-Library-Setup](https://github.com/SEI-AMS/pycloud/wiki/IBE-Library-Setup) to finish IBE setup.
+After the binaries have been compiled, please follow the instructions at [[IBE-Library-Setup]] to finish IBE setup.
