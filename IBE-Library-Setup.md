@@ -1,8 +1,6 @@
-TODO: IBE NOTICE.
-
 ## Installing IBE Library
 
-After compiling the IBE Library (see TODO), the following steps are necessary to install it in a cloudlet:
+After compiling the IBE Library (see [[Compiling the IBE Library]]), the following steps are necessary to install it in a cloudlet:
 
 1. Copy the ``ibe`` and ``gen`` executables to the ``/usr/local/bin/`` folder.
 1. Create the ``/usr/local/etc/ibe/`` folder, and copy the ``ibe.cnf`` and ``gen.cnf`` configuration files to that folder.
