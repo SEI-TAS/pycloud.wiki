@@ -49,17 +49,15 @@ Certificates have to be created on each Cloudlet Server to allow for migration. 
 
 1. Ensure that you have completed the [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps) and are in the `tls` folder used in those steps.
 
-2. If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them.
+2. If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them. I.e., `rm ./certs/<otherhost>.*`.
 
-3. In the command line, change to the `certs` folder.
-
-4. Execute the certificate creation script which will generate several certificates and key files in the `certs` subfolder 
+3. Execute the certificate creation script which will generate several certificates and key files in the `certs` subfolder 
 
     `sudo bash mkcerts.sh <hostname>`
 
   where hostname is the fully-qualified domain name of the cloudlet host.
 
-5. Copy the `certs` folder and the deployment script to the cloudlet. There are two options for this:
+4. Copy the `certs` folder and the deployment script to the cloudlet. There are two options for this:
 
     * Option A: Execute the script
 
@@ -69,13 +67,13 @@ Certificates have to be created on each Cloudlet Server to allow for migration. 
 
     * Option B: The `certs` subfolder can be manually copied over to a temporary folder on the cloudlet, along with the `deploy_certs.sh` script.
 
-6. ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script
+5. ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script
 
     `sudo bash deploy_certs.sh`
 
     The certificates should be moved to the correct folder and with correct permissions for libvirtd to use them. The `certs` folder used in the cloudlet host can now be deleted.
 
-7. If the Cloudlet Server was running, restart it.
+6. If the Cloudlet Server was running, restart it.
 
 Notes
 
