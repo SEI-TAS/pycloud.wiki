@@ -2,7 +2,7 @@
 
 These configuration steps need to be performed once for each organization that will be using cloudlets.
 
-1. Copy the `/pycloud/server/tls` folder from the repository to a secure server (not a cloudlet host).
+1. Copy the `/pycloud/tls` folder from the repository to a secure server (not a cloudlet host).
 
 2. Install certtool on the secure server:
 
@@ -23,7 +23,7 @@ These configuration steps need to be performed once for each organization that w
 
 These configuration steps have to be performed on each Cloudlet Server to enable migration:
 
-1. Set up a bridge on the Cloudlet Server using instructions for [Network Bridge (Shared Network Device) Setup](https://github.com/SEI-AMS/pycloud/wiki/Network-Bridge-(Shared-Network-Device)-Setup).
+1. Set up a bridge on the Cloudlet Server using instructions for [[Network Bridge (Shared Network Device) Setup]].
 
 2. Ensure that the user that will be running the Cloudlet Manager is part of the `sudo` group.
 
