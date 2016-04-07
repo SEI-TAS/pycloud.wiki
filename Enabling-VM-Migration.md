@@ -73,11 +73,9 @@ Certificates have to be created on each Cloudlet Server to allow for migration. 
 
     The certificates should be moved to the correct folder and with correct permissions for libvirtd to use them. The `certs` folder used in the cloudlet host can now be deleted.
 
-6. ON THE CLOUDLET HOST, ensure the libvirtd daemon is listening for external TLS connections. Edit /etc/init/libvirt-bin.conf, and on the last lines, where the "exec" command is called, ensure that there is a "-l" param passed to the bin (without quotes), and it is not there, add it. The line should read something like: `exec /usr/sbin/libvirtd $libvirtd_opts -l`. 
+6. ON THE CLOUDLET HOST, ensure the libvirtd daemon is listening for external TLS connections. Edit /etc/init/libvirt-bin.conf, and on the last lines, where the "exec" command is called, ensure that there is a "-l" param passed to the bin (without quotes), and it is not there, add it. The line should read something like: `exec /usr/sbin/libvirtd $libvirtd_opts -l`. After that, restart the libvirt daemon with `sudo service libvirtd-bin restart`.
 
-7. ON THE CLOUDLET HOST, restart the libvirt daemon with `sudo service libvirtd-bin restart`.
-
-8. ON THE CLOUDLET HOST, if the Cloudlet Manager and API was running, restart it.
+7. ON THE CLOUDLET HOST, if the Cloudlet Manager and API was running, restart it.
 
 Notes
 
