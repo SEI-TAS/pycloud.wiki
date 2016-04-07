@@ -47,17 +47,19 @@ These configuration steps have to be performed on the secure server where the CA
 
 Certificates have to be created on each Cloudlet Server to allow for migration. Details are in [libvirt TLS Setup](http://wiki.libvirt.org/page/TLSSetup), but scripts are provided in the repository to facilitate this process.
 
-1. Ensure that you have completed the [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps) and are in the `tls` folder used in those steps.
+1. Ensure that pycloud is instaled in the same absolute path on both cloudlets. For example, if it is in /home/cloudlet/pycloud in one cloudlet, it has to be on the same path on the other cloudlet. This is currently a limitation of the system due to how libvirtd handles the path of a disk image file after migrating a VM.
 
-2. If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them. I.e., `rm ./certs/<otherhost>.*`.
+2. Ensure that you have completed the [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps) and are in the `tls` folder used in those steps.
 
-3. Execute the certificate creation script which will generate several certificates and key files in the `certs` subfolder 
+3. If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them. I.e., `rm ./certs/<otherhost>.*`.
+
+4. Execute the certificate creation script which will generate several certificates and key files in the `certs` subfolder 
 
     `bash mkcerts.sh <hostname>`
 
   where hostname is the fully-qualified domain name of the cloudlet host.
 
-4. Copy the `certs` folder and the deployment script to the cloudlet. There are two options for this:
+5. Copy the `certs` folder and the deployment script to the cloudlet. There are two options for this:
 
     * Option A: Execute the script
 
@@ -67,15 +69,15 @@ Certificates have to be created on each Cloudlet Server to allow for migration. 
 
     * Option B: The `certs` subfolder can be manually copied over to a temporary folder on the cloudlet, along with the `deploy_certs.sh` script.
 
-5. ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script
+6. ON THE CLOUDLET HOST, access the folder where the files and folder were copied over, and execute the certificate deployment script
 
     `sudo bash deploy_certs.sh`
 
     The certificates should be moved to the correct folder and with correct permissions for libvirtd to use them. The `certs` folder used in the cloudlet host can now be deleted.
 
-6. ON THE CLOUDLET HOST, ensure the libvirtd daemon is listening for external TLS connections. Edit /etc/init/libvirt-bin.conf, and on the last lines, where the "exec" command is called, ensure that there is a "-l" param passed to the bin (without quotes), and it is not there, add it. The line should read something like: `exec /usr/sbin/libvirtd $libvirtd_opts -l`. After that, restart the libvirt daemon with `sudo service libvirtd-bin restart`.
+7. ON THE CLOUDLET HOST, ensure the libvirtd daemon is listening for external TLS connections. Edit /etc/init/libvirt-bin.conf, and on the last lines, where the "exec" command is called, ensure that there is a "-l" param passed to the bin (without quotes), and it is not there, add it. The line should read something like: `exec /usr/sbin/libvirtd $libvirtd_opts -l`. After that, restart the libvirt daemon with `sudo service libvirtd-bin restart`.
 
-7. ON THE CLOUDLET HOST, if the Cloudlet Manager and API was running, restart it.
+8. ON THE CLOUDLET HOST, if the Cloudlet Manager and API was running, restart it.
 
 Notes
 
