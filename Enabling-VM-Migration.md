@@ -19,7 +19,7 @@ These configuration steps need to be performed once for each organization that w
 
    This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the [Cloudlet Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#cloudlet-specific-steps). The private key must be kept secure.
 
-# Cloudlet-Specific Steps 
+# Cloudlet-Specific Bridge Steps 
 
 These configuration steps have to be performed on each Cloudlet Server to enable migration:
 
@@ -43,9 +43,29 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 6. Log out and log back in so that the group membership changes take effect. 
 
+# Cloudlet-Specific libvirt Setup Steps 
+
+These configuration steps have to be performed on each Cloudlet Server to enable migration. In the steps below, <CLOUDLET_USER>, <CLOUDLET_USER> is whatever user the cloudlet API and Manager will be running under, and <CLOUDLET_GROUP> is its corresponding main group (usually the same).
+
+1. Open for editing the file `/etc/libvirt/qemu.conf`
+
+2. On that file, uncomment the line `#user = "root"`, and change it to `user = "<CLOUDLET_USER>"`
+
+3. On that file, uncomment the line `#group= "root"`, and change it to `group= "<CLOUDLET_GROUP>"`
+
+4. On that file, uncomment the line `#dynamic_ownership = 1`, and change it to `#dynamic_ownership = 0`
+
+5. Save the changes to the file.
+
+6. Stop libvirtd with `sudo stop libvirt-bin`
+
+7. Restart libvirtd with `sudo stat libvirt-bin`
+
+# Cloudlet-Specific Certificate Setup Steps 
+
 These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)) and for each cloudlet. 
 
-Certificates have to be created on each Cloudlet Server to allow for migration. Details are in [libvirt TLS Setup](http://wiki.libvirt.org/page/TLSSetup), but scripts are provided in the repository to facilitate this process.
+Certificates have to be installed on each Cloudlet Server to allow for migration. Details are in [libvirt TLS Setup](http://wiki.libvirt.org/page/TLSSetup), but scripts are provided in the repository to facilitate this process.
 
 1. Ensure that pycloud is instaled in the same absolute path on both cloudlets. For example, if it is in /home/cloudlet/pycloud in one cloudlet, it has to be on the same path on the other cloudlet. This is currently a limitation of the system due to how libvirtd handles the path of a disk image file after migrating a VM.
 
