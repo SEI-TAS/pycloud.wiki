@@ -11,7 +11,7 @@ KD-Cloudlet comprises a total of 7 GitHub projects:
 - [speech-server](https://github.com/SEI-AMS/speech-server) (Test server: Speech Recognition Server based on [Sphinx](http://cmusphinx.sourceforge.net/))
 - [speech-android](https://github.com/SEI-AMS/speech-android) (Test client: Speech Recognition Client)
 
-Release Information
+[Release Information](https://github.com/SEI-AMS/pycloud/wiki/Release-Information)
 
 # pycloud
 
