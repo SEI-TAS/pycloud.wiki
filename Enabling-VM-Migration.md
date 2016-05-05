@@ -1,3 +1,5 @@
+**Target Version**: pycloud 0.4.0
+
 # Organization-Specific Steps
 
 These configuration steps need to be performed once for each organization that will be using cloudlets.
