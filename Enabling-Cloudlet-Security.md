@@ -1,10 +1,10 @@
-**Target Version**: pycloud 0.4.0
+**Target Version**: pycloud 0.4.0+
 
 There are two levels of security provided by a cloudlet: Wi-Fi-level authentication, authorization and encryption; and API-level authentication, authorization and encryption. Both require the Bootstrapping and Pairing processes to be followed in order to work properly (see TODO). 
 
 Cloudlet Manager also has the possibility of requiring authentication to work.
 
-# Setting Credential and Key Generation Algorithms
+# 1. Setting Credential and Key Generation Algorithms
 
 By default, the system is set to use Secret Key Encryption (SKE) for the generation of credential and keys to be used in the Wi-Fi- and API-level authentication, authorization and encryption. SKE is a library based on OpenSSL. 
 
@@ -14,7 +14,7 @@ The advantage of using IBE with cloudlets is that it is a better fit for key gen
 
 Because the IBE code falls under a different license agreement it cannot be distributed with the KD-Cloudlet code. If you are interested in using IBE you will have to download and build the IBE according to the instructions in [IBE Library Setup](https://github.com/SEI-AMS/pycloud/wiki/IBE-Library-Setup).
 
-# Wi-Fi Authentication, Authorization and Encryption
+# 2. Wi-Fi Authentication, Authorization and Encryption
 
 These configurations need to be performed BEFORE the Bootstrapping and Pairing processes are executed.
 
@@ -65,7 +65,7 @@ client ROUTER_IP {
 
 3. If Pycloud Manager was running, restart it.
 
-# API Authentication, Authorization and Encryption
+# 3. API Authentication, Authorization and Encryption
 
 ## Configure Pycloud API
 
@@ -85,7 +85,7 @@ API encryption is disabled by default. In order for it to work, the Bootstrappin
 
 Cloudlet Client and Cloudlet Ready Apps that use the latest (2.x+) client-lib library support API security but they have it disabled by default. In order to enable API security on these applications, find and click on a menu option called "Enable API encryption". The menu option will change to "Disable API encryption" when this is done, and can therefore be used to disable API security again.
 
-# Cloudlet Manager Authentication
+# 4. Cloudlet Manager Authentication
 
 To enable authentication for the Cloudlet Manager, which is disabled by default, do the following:
 
