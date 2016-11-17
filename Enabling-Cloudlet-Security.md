@@ -32,7 +32,7 @@ The first step in configuring the network is to set up the router properly.
 
 3. Reboot the router to ensure that the configuration is applied.
 
-keep in mind that setting Wi-Fi security to something other than WPA2-Enterprise will disable this type of authentication.
+Keep in mind that setting Wi-Fi security to something other than WPA2-Enterprise will disable this type of authentication.
 
 ## Configuring FreeRADIUS to work with the Router
 
