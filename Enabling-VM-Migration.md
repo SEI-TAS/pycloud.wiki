@@ -1,6 +1,6 @@
-**Target Version**: pycloud 0.4.0
+**Target Version**: pycloud 0.4.0+
 
-# Organization-Specific Steps
+# 1. Organization-Specific Steps
 
 These configuration steps need to be performed once for each organization that will be using cloudlets.
 
@@ -21,7 +21,9 @@ These configuration steps need to be performed once for each organization that w
 
    This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the [Cloudlet Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#cloudlet-specific-steps). The private key must be kept secure.
 
-# Cloudlet-Specific Bridge Steps 
+# 2. Cloudlet-Specific Bridge Steps 
+
+**NOTE**: this is only needed for versions 0.4.0 and lower. **For versions 3.0.0+, skip this section.**
 
 These configuration steps have to be performed on each Cloudlet Server to enable migration:
 
@@ -37,7 +39,7 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 4. Configure the Cloudlet Server to use the bridge and nmap. Modify `/etc/pycloud.ini` (or `development.ini` if developing).
 
-    * `pycloud.network.bridege_enabled` has to be set to `true` 
+    * `pycloud.network.bridge_enabled` has to be set to `true` 
 
     * `pycloud.network.adapter` has to be set to the name of the bridge created in step 1, usually `br0`
 
@@ -45,9 +47,11 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 6. Log out and log back in so that the group membership changes take effect. 
 
-# Cloudlet-Specific libvirt Setup Steps 
+# 3. Cloudlet-Specific libvirt Setup Steps 
 
-These configuration steps have to be performed on each Cloudlet Server to enable migration. In the steps below, <CLOUDLET_USER>, <CLOUDLET_USER> is whatever user the cloudlet API and Manager will be running under, and <CLOUDLET_GROUP> is its corresponding main group (usually the same).
+**NOTE**: this is only needed for version 0.4.0. **For versions 3.0.0+, skip this section.**
+
+These configuration steps have to be performed on each Cloudlet Server to enable migration. In the steps below, `<CLOUDLET_USER>` is whatever user the cloudlet API and Manager will be running under, and `<CLOUDLET_GROUP>` is its corresponding main group (usually the same).
 
 1. Open for editing the file `/etc/libvirt/qemu.conf`
 
@@ -63,7 +67,7 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 7. Restart libvirtd with `sudo stat libvirt-bin`
 
-# Cloudlet-Specific Certificate Setup Steps 
+# 4. Cloudlet-Specific Certificate Setup Steps 
 
 These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)) and for each cloudlet. 
 
@@ -101,7 +105,7 @@ Certificates have to be installed on each Cloudlet Server to allow for migration
 
 8. ON THE CLOUDLET HOST, if the Cloudlet Manager and API was running, restart it.
 
-Notes
+# Appdendices
 
 * Strictly speaking, nmap does not need to run as root to work. However, if it doesn't, it has less chance of actually finding the IP of the VM that it is looking for, as it uses a technique more prone to firewall or network blocks. The ARP technique used when running as root is guaranteed to work almost any time (and when it doesn't, it is usually because the VM is booting up too slowly, or it has other network issues, not because of nmap failing).
 * The `/etc/libvirt/qemu.conf` file has several interesting configuration values which should be useful in our scenario, but which have not been that useful.
