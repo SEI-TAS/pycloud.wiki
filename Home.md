@@ -34,21 +34,20 @@ The prerequisites for the machine where pycloud will be run in are:
 
 When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes below, the following process can be performed:
 
-1. Change to the user that will be used for development and running pycloud.
-1. Clone the repo from GitHub into a folder. All paths below are relative to this folder.
+1. Clone the repo from GitHub into a folder. All paths below are relative to this folder
 1. From the command line, change folders into the `./scripts` folder
-1. Execute the command `bash full_dev_setup.sh`
+1. Execute the command `sudo bash full_dev_setup.sh`
 1. Log out from your Linux user, and log back in (or restart the computer if this doesn't work)
 
 Running this script will achieve the following:
 * Install all required debian packages on the system
 * Set up a Python Virtual Environment on a new `./env` subfolder, with all the required Python packages
 * Set up the discovery service
-* Set up all required permissions for the user running the script, including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
+* Set up all required permissions for the user running the script (root), including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
 
 To start the system in the foreground, execute the following commands from the root repo folder:
-* `bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
-* `bash start_dev_api.sh` to start the Pycloud API
+* `sudo bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
+* `sudo bash start_dev_api.sh` to start the Pycloud API
 
 When running in development mode, all data with be stored in a new the `./data` subfolder. Also, the configuration files used in this mode are `./development_manager.ini` for the Manager, and `./development_api.ini` for the API.
 
@@ -156,9 +155,12 @@ The installation should create files/folders in the following places:
 
 ## Starting Pycloud
 
-Pycloud Cloudlet Manager and API start by default as a service (Upstart job). To start them, type `sudo start pycloud-manager` or `sudo start pycloud-api` (to start the Manager and API, respectively). These services will start automatically after each boot. In order to watch the console ouput of both apps, the log can be loaded with a command like `tail -f /var/log/upstart/pycloud-manager.log` .
+Pycloud Cloudlet Manager and API start by default as a service (Upstart job). These services will start automatically after each boot. If for some reason you have to start them manually, type `sudo start pycloud-manager` and `sudo start pycloud-api` (to start the Manager and API, respectively). In order to watch the console ouput of both apps, the log can be loaded with a command like `tail -f /var/log/upstart/pycloud-manager.log` .
 
-It is possible, **though not recommended**, to run both apps in the foreground. First you have to ensure the service is not running with `sudo stop pycloud-manager` or `sudo stop pycloud-api`, and start it with `pycloud-manager` or `pycloud-manager` to start the API or the Manager, respectively. However, for this to work the user starting the apps has to be added to the kvm, libvirtd, freerad and plugdev groups. This can be done with the command `$ sudo adduser <username> <groupname>`. The user that is going to run pycloud will need to log-out and relog-in in order for the groups permission to take effect. If the system has been started as a service before, it may also be necessary to change the ownership of the /var/pycloud folder and its subfolders and files to the user executing the apps (which would be needed to be turned back to the pycloud user to start the apps again as services).
+It is also possible to run both apps in the foreground:
+
+1. First you have to ensure the service is not running with `sudo stop pycloud-manager` or `sudo stop pycloud-api`
+1. Start it with `sudo pycloud-manager` or `sudo pycloud-manager` to start the API or the Manager, respectively.
 
 # 3. Using Pycloud
 
