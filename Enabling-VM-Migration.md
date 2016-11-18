@@ -105,6 +105,19 @@ Certificates have to be installed on each Cloudlet Server to allow for migration
 
 8. ON THE CLOUDLET HOST, if the Cloudlet Manager and API was running, restart it.
 
+# 5. DNS Setup
+
+**NOTE**: this is only available for version 3.0.0+.
+
+For Cloudlet-Ready Apps to properly continue working after a migration, when cloudlets are in different networks, DNS must be enabled, so that they can refer to its server by a domain name, instead of IP. In this way, even if the IP changes after a migration, the Apps can still send requests to the domain name. For this to work, the following steps are needed:
+
+1. **In Router**: Configure the DNS address of the Access Point's DHCP server to be the ethernet IP address of the Cloudlet Server, in order to reach the BIND server running on it.
+1. **In Cloudlet**: Configure the Cloudlet Server's ethernet IP address in BIND's zone config file.
+ 1. Edit `/var/lib/bind/db.svm.cloudlet.local` with sudo permissions
+ 1. Replace the keyword `CLOUDLET_PUBLIC_IP` with the actual IP of the ethernet NIC of the Cloudlet.
+ 1. Restart the BIND server: `sudo service bind9 restart`
+1. **In Cloudlet** Enable DNS in Pycloud: change the `pycloud.dns.enabled` value to True, for both the API and Manager (in both .ini files).
+
 # Appdendices
 
 * Strictly speaking, nmap does not need to run as root to work. However, if it doesn't, it has less chance of actually finding the IP of the VM that it is looking for, as it uses a technique more prone to firewall or network blocks. The ARP technique used when running as root is guaranteed to work almost any time (and when it doesn't, it is usually because the VM is booting up too slowly, or it has other network issues, not because of nmap failing).
