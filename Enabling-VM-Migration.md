@@ -118,7 +118,7 @@ For Cloudlet-Ready Apps to properly continue working after a migration, when clo
  1. Restart the BIND server: `sudo service bind9 restart`
 1. **In Cloudlet** Enable DNS in Pycloud: change the `pycloud.dns.enabled` value to True, for both the API and Manager (in both .ini files).
 
-# Appdendices
+# Appendices
 
 * Strictly speaking, nmap does not need to run as root to work. However, if it doesn't, it has less chance of actually finding the IP of the VM that it is looking for, as it uses a technique more prone to firewall or network blocks. The ARP technique used when running as root is guaranteed to work almost any time (and when it doesn't, it is usually because the VM is booting up too slowly, or it has other network issues, not because of nmap failing).
 * The `/etc/libvirt/qemu.conf` file has several interesting configuration values which should be useful in our scenario, but which have not been that useful.
