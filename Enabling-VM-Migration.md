@@ -116,7 +116,7 @@ For Cloudlet-Ready Apps to properly continue working after a migration, when clo
  1. Edit `/var/lib/bind/db.svm.cloudlet.local` with sudo permissions
  1. Replace the keyword `CLOUDLET_PUBLIC_IP` with the actual IP of the ethernet NIC of the Cloudlet.
  1. Restart the BIND server: `sudo service bind9 restart`
-1. **In Cloudlet** Enable DNS in Pycloud: change the `pycloud.dns.enabled` value to True, for both the API and Manager (in both .ini files).
+1. **In Cloudlet**: enable DNS in Pycloud, by changing the `pycloud.dns.enabled` value to True, for both the API and Manager (in both .ini files).
 
 # Appendices
 
