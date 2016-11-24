@@ -46,8 +46,8 @@ Running this script will achieve the following:
 * Set up all required permissions for the user running the script (root), including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
 
 To start the system in the foreground, execute the following commands from the root repo folder:
-* `sudo bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
-* `sudo bash start_dev_api.sh` to start the Pycloud API
+* `bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
+* `bash start_dev_api.sh` to start the Pycloud API
 
 When running in development mode, all data with be stored in a new the `./data` subfolder. Also, the configuration files used in this mode are `./development_manager.ini` for the Manager, and `./development_api.ini` for the API.
 
