@@ -36,7 +36,7 @@ When modifying Pycloud's code, it is easier to set up a development enviornment 
 
 1. Clone the repo from GitHub into a folder. All paths below are relative to this folder
 1. From the command line, change folders into the `./scripts` folder
-1. Execute the command `sudo bash full_dev_setup.sh`
+1. Execute the command `bash full_dev_setup.sh`
 1. Log out from your Linux user, and log back in (or restart the computer if this doesn't work)
 
 Running this script will achieve the following:
