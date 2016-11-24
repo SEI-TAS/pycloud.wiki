@@ -34,7 +34,7 @@ The prerequisites for the machine where pycloud will be run in are:
 
 When modifying Pycloud's code, it is easier to set up a development enviornment to work on, where all the required libraries are set up, and where changes to the code do not require recreating a package and reinstalling it. In this case, instead of following the Packaging and Installation processes below, the following process can be performed:
 
-1. Clone the repo from GitHub into a folder. All paths below are relative to this folder
+1. Clone this repo from GitHub into a folder. All paths below are relative to this folder
 1. From the command line, change folders into the `./scripts` folder
 1. Execute the command `bash full_dev_setup.sh`
 1. Log out from your Linux user, and log back in (or restart the computer if this doesn't work)
@@ -42,8 +42,8 @@ When modifying Pycloud's code, it is easier to set up a development enviornment 
 Running this script will achieve the following:
 * Install all required debian packages on the system
 * Set up a Python Virtual Environment on a new `./env` subfolder, with all the required Python packages
-* Set up the discovery service
-* Set up all required permissions for the user running the script (root), including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
+* Set up the discovery service and other dependent services
+* Set up all required permissions for the user running the script, including adding the user to groups it will need to be in to properly run pycloud (this is what requires the log-out and log-in)
 
 To start the system in the foreground, execute the following commands from the root repo folder:
 * `bash start_dev_manager.sh` to start the Pycloud Cloudlet Manager
