@@ -47,27 +47,7 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 6. Log out and log back in so that the group membership changes take effect. 
 
-# 3. Cloudlet-Specific libvirt Setup Steps 
-
-**NOTE**: this is only needed for version 0.4.0. **For versions 3.0.0+, skip this section.**
-
-These configuration steps have to be performed on each Cloudlet Server to enable migration. In the steps below, `<CLOUDLET_USER>` is whatever user the cloudlet API and Manager will be running under, and `<CLOUDLET_GROUP>` is its corresponding main group (usually the same).
-
-1. Open for editing the file `/etc/libvirt/qemu.conf`
-
-2. On that file, uncomment the line `#user = "root"`, and change it to `user = "<CLOUDLET_USER>"`
-
-3. On that file, uncomment the line `#group= "root"`, and change it to `group= "<CLOUDLET_GROUP>"`
-
-4. On that file, uncomment the line `#dynamic_ownership = 1`, and change it to `#dynamic_ownership = 0`
-
-5. Save the changes to the file.
-
-6. Stop libvirtd with `sudo stop libvirt-bin`
-
-7. Restart libvirtd with `sudo stat libvirt-bin`
-
-# 4. Cloudlet-Specific Certificate Setup Steps 
+# 3. Cloudlet-Specific Certificate Setup Steps 
 
 These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)) and for each cloudlet. 
 
@@ -105,7 +85,7 @@ Certificates have to be installed on each Cloudlet Server to allow for migration
 
 8. ON THE CLOUDLET HOST, if the Cloudlet Manager and API was running, restart it.
 
-# 5. DNS Setup
+# 4. DNS Setup
 
 **NOTE**: this is only available for version 3.0.0+.
 
