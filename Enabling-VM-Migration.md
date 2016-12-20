@@ -2,7 +2,7 @@
 
 # 1. Organization-Specific Steps
 
-These configuration steps need to be performed once for each organization that will be using cloudlets.
+These configuration steps need to be performed ONLY ONCE for each organization that will be using cloudlets.
 
 1. Copy the `/pycloud/tls` folder from the repository to a secure server (not a cloudlet host).
 
@@ -61,15 +61,15 @@ Certificates have to be installed on each Cloudlet Server to allow for migration
 
 4. Execute the certificate creation script which will generate several certificates and key files in the `certs` subfolder 
 
-    `bash mkcerts.sh <hostname>`
+    `bash mkcerts.sh <host-fqdn>`
 
-  where hostname is the fully-qualified domain name of the cloudlet host.
+  where host-fqdn is the fully-qualified domain name of the cloudlet host. If a host is not attached to any donmain, create the <host-fqdn> like this: <hostname>.local. (include the trailing period).
 
 5. Copy the `certs` folder and the deployment script to the cloudlet. There are two options for this:
 
     * Option A: Execute the script
 
-        `bash upload_certs.sh <hostname> <host_user> <remote_location>` 
+        `bash upload_certs.sh <host-fqdn> <host_user> <remote_location>` 
 
         where hostname, host_user and remote_location are the cloudlet, user, and the folder (any folder will work) to copy these files to.
 
