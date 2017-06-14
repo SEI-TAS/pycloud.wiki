@@ -53,9 +53,10 @@ To start the system in the foreground, execute the following commands from the r
 
 When running in development mode, all data with be stored in a new the `./data` subfolder. Also, the configuration files used in this mode are `./development_manager.ini` for the Manager, and `./development_api.ini` for the API.
 
-To enable migration, the additional configuration steps indicated in [[Enabling VM Migration]].
-
-To enable security, the additional configuration steps indicated in [[Enabling Cloudlet Security]].
+Optional configurations that may be needed include:
+* If the cloudlet will not be connecting to the network through an Ethernet card, or if the card is not called eth0, you will have to configure the network adapter name. This has to be done in both .ini files mentioned above. Look for the parameter `pycloud.network.adapter` and change its value to your network adapter's name (i.e., wlan0).
+* To enable migration, the additional configuration steps indicated in [[Enabling VM Migration]].
+* To enable security, the additional configuration steps indicated in [[Enabling Cloudlet Security]].
 
 Optionally, to create a debian package that can be used to install a production-level cloudlet, the instructions in [[Production Setup]] can be followed.
 
