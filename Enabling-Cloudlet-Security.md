@@ -44,8 +44,8 @@ The following configuration must be done manually on the Cloudlet Host for the F
 
 ```
     client ROUTER_IP {
-    \t secret	= RADIUS_SHARED_SECRET
-    \t shortname	= cloudlet-router
+        secret	        = RADIUS_SHARED_SECRET
+        shortname	= cloudlet-router
     }
 ```
 
