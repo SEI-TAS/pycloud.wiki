@@ -42,8 +42,7 @@ The following configuration must be done manually on the Cloudlet Host for the F
 
 2. Add the following configuration entry anywhere in the file:
 
-   ```
-client ROUTER_IP {
+   ```client ROUTER_IP {
 \t secret	= RADIUS_SHARED_SECRET
 \t shortname	= cloudlet-router
 }
