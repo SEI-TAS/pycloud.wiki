@@ -1,6 +1,6 @@
 **Target Version**: pycloud 0.4.0+
 
-There are two levels of security provided by a cloudlet: Wi-Fi-level authentication, authorization and encryption; and API-level authentication, authorization and encryption. Both require the Bootstrapping and Pairing processes to be followed in order to work properly (see TODO). 
+There are two levels of security provided by a cloudlet: Wi-Fi-level authentication, authorization and encryption; and API-level authentication, authorization and encryption. Both require the Bootstrapping and Pairing processes to be followed in order to work properly. 
 
 Cloudlet Manager also has the possibility of requiring authentication to work.
 
