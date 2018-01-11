@@ -69,7 +69,7 @@ The following configuration must be done manually on the Cloudlet Host for the F
 
 ## Configure Pycloud API
 
-API encryption is disabled by default. In order for it to work, the Bootstrapping and Pairing processes have to be followed first to set up the encryption keys (see TODO). To enable it, do the following:
+API encryption is disabled by default. In order for it to work, the Bootstrapping and Pairing processes have to be followed first to set up the encryption keys. To enable it, do the following:
 
 1. Open the Pycloud API configuration file (/etc/pycloud_api.ini in a deployment environment, or ./development_api.ini in a development environment).
 
