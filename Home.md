@@ -62,8 +62,8 @@ Optionally, to create a debian package that can be used to install a production-
 
 # 2. Using Pycloud
 
-* Pycloud Cloudlet Manager: Open a browser window and go to http://127.0.0.1:9998 to access the Cloudlet Manager. The Cloudlet Manager will only be accessible locally (that is, from the same computer it is installed on).
-* Pycloud API: the HTTP API will be available on port 9999. This will be used by the Cloudlet Client app, or another cloudlet-ready app.
+* **Pycloud Cloudlet Manager**: Open a browser window and go to http://127.0.0.1:9998 to access the Cloudlet Manager. The Cloudlet Manager will only be accessible locally (that is, from the same computer it is installed on).
+* **Pycloud API**: the HTTP API will be available on port 9999. This will be used by the Cloudlet Client app, or another cloudlet-ready app. See more details at [[Pycloud API]].
 
 In order to actually use a cloudlet, Service VMs must be created on the host. Please see [Service VMs](https://github.com/SEI-AMS/pycloud/wiki/Service-VMs) for more information on this.
 
