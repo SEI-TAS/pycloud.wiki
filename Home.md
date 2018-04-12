@@ -27,7 +27,7 @@ pycloud is the Cloudlet Server component of KD-Cloudlet. The three main componen
 # Prerequisites
 
 The prerequisites for the machine where pycloud will be run in are:
-- It must be running Ubuntu 14.04 or higher
+- It must be running Ubuntu 16.04 or higher
 - Virtualization must be enabled in the BIOS
 
 # 1. Development Environment Setup
