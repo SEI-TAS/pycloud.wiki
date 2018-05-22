@@ -11,13 +11,13 @@ KD-Cloudlet comprises a total of 7 GitHub projects:
 - [speech-server](https://github.com/SEI-AMS/speech-server) (Test server: Speech Recognition Server based on [Sphinx](http://cmusphinx.sourceforge.net/))
 - [speech-android](https://github.com/SEI-AMS/speech-android) (Test client: Speech Recognition Client)
 
-[Release Information](https://github.com/SEI-AMS/pycloud/wiki/Release-Information)
+[[Release Information|Release-Information]]
 
 # pycloud
 
 pycloud is the Cloudlet Server component of KD-Cloudlet. The three main components of pycloud are:
 - Cloudlet Server: runtime component that manages computation offload requests from mobile devices. It includes capabilities to provide cloudlet metadata to cloudlet clients for use in cloudlet selection algorithms. It also provides app store capabilities for the [Cloudlet Client](https://github.com/SEI-AMS/cloudlet-client) app.
-- Cloudlet Manager: web-based application for visualizing and managing [Service VMs](https://github.com/SEI-AMS/pycloud/wiki/Service-VMs) on a cloudlet
+- Cloudlet Manager: web-based application for visualizing and managing [[Service VMs]] on a cloudlet
     - Service VM creation, edit and deletion
     - Service VM import and export
     - Service VM instance start, stop and migration
@@ -65,6 +65,6 @@ Optionally, to create a debian package that can be used to install a production-
 * **Pycloud Cloudlet Manager**: Open a browser window and go to http://127.0.0.1:9998 to access the Cloudlet Manager. The Cloudlet Manager will only be accessible locally (that is, from the same computer it is installed on).
 * **Pycloud API**: the HTTP API will be available on port 9999. This will be used by the Cloudlet Client app, or another cloudlet-ready app. See more details at [[Pycloud API]].
 
-In order to actually use a cloudlet, Service VMs must be created on the host. Please see [Service VMs](https://github.com/SEI-AMS/pycloud/wiki/Service-VMs) for more information on this.
+In order to actually use a cloudlet, Service VMs must be created on the host. Please see [[Service VMs]] for more information on this.
 
 
