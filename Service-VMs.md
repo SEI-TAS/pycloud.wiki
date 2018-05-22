@@ -50,7 +50,7 @@ A VM Image contains a Service VM that is suspended in a state in which the serve
 
 The following are pre-conditions for creating a Service:
 
-* Cloudlet Server is correctly installed and running on a Cloudlet Host (Details at [Cloudlet Server - pycloud](https://github.com/SEI-AMS/pycloud/wiki)).
+* Cloudlet Server is correctly installed and running on a Cloudlet Host (details at [[Cloudlet Server - pycloud|Home]]).
 
 * Access to a browser is available on the Cloudlet Host so that the Cloudlet Manager can be accessed.
 
