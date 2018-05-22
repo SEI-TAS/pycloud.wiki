@@ -19,7 +19,7 @@ These configuration steps need to be performed ONLY ONCE for each organization t
    * state: state of the organization, e.g., PA.
    * locality: city of the organization, e.g., Pittsburgh.
 
-   This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the [Cloudlet Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#cloudlet-specific-steps). The private key must be kept secure.
+   This step will generate a certificate (and an organization info file) in the "certs" subfolder, and a private key in the "ca_key" subfolder for the CA. Both will be needed in the [[Cloudlet Specific Steps|Enabling-VM-Migration#cloudlet-specific-steps]]. The private key must be kept secure.
 
 # 2. Cloudlet-Specific Bridge Steps 
 
@@ -49,13 +49,13 @@ These configuration steps have to be performed on each Cloudlet Server to enable
 
 # 3. Cloudlet-Specific Certificate Setup Steps 
 
-These configuration steps have to be performed on the secure server where the CA files were generated (see [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps)) and for each cloudlet. 
+These configuration steps have to be performed on the secure server where the CA files were generated (see [[Organization-Specific Steps|Enabling-VM-Migration#organization-specific-steps]]) and for each cloudlet. 
 
 Certificates have to be installed on each Cloudlet Server to allow for migration. Details are in [libvirt TLS Setup](http://wiki.libvirt.org/page/TLSSetup), but scripts are provided in the repository to facilitate this process.
 
 1. Ensure that pycloud is instaled in the same absolute path on both cloudlets. For example, if it is in /home/cloudlet/pycloud in one cloudlet, it has to be on the same path on the other cloudlet. This is currently a limitation of the system due to how libvirtd handles the path of a disk image file after migrating a VM.
 
-2. Ensure that you have completed the [Organization-Specific Steps](https://github.com/SEI-AMS/pycloud/wiki/Enabling-VM-Migration#organization-specific-steps) and are in the `tls` folder used in those steps.
+2. Ensure that you have completed the [[Organization-Specific Steps|Enabling-VM-Migration#organization-specific-steps]] and are in the `tls` folder used in those steps.
 
 3. If there are any non-CA certificates (generated for another cloudlet) inside the "certs" subfolder, delete them. I.e., `rm ./certs/<otherhost>.*`.
 
