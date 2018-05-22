@@ -31,7 +31,7 @@ The following commands are available, when added to the base URL. All params sho
   * Parameters: none
   * Returns: JSON structure with cloudlet information.
 
-If the API is encrypted (see [[Enabling-Cloudlet-Security#3-api-authentication-authorization-and-encryption]]), the same commands are available, but the structure to send them is different.
+If the API is encrypted (see [[API Encryption|Enabling-Cloudlet-Security#3-api-authentication-authorization-and-encryption]]), the same commands are available, but the structure to send them is different.
 * Instead of each command being added to the base API URL, all commands are available through the **/command** command.
 * POST should be used instead of GET, and the commands and their parameters are included as the encrypted payload of the POST request.
 
