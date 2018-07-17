@@ -9,6 +9,10 @@
 * speech-server 1.0.0
 * speech-android 3.0.0
 
+## Important Note
+
+We are aware of a vulnerability in version 2.6.1 of the pycrypto library, as reported in [CVE-2018-6594](https://nvd.nist.gov/vuln/detail/CVE-2018-6594). Unfortunately 2.6.1 is the latest version of this pycrypto library and we cannot update the dependency to this library until a version that fixes the vulnerability is released. However, the vulnerability is in the ElGamal encryption algorithm which is not used by pycloud, which means that our software is not affected by this vulnerability.
+
 ## Major Features
 - Added support for using Fully-Qualified Domain Names (FQDNs) instead of IP addresses to access Service VMs (SVMs), to allow for easier migration. If enabled, when a new SVM  is started, a FQDN will be returned to the Cloudlet-Ready App, instead of an IP address. If the cloudlet app uses this FQDN to communicate to the Service VM, migration will be transparent.
 - Added a Cloudlet Pairing process, similar to the existing Device Pairing, to allow cloudlets to trust each other. This can be later used to migrate device credentials from one cloudlet to another.
