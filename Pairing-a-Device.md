@@ -12,7 +12,7 @@ The two security levels are Wi-Fi Authentication, Authorization and Encryption a
 
 Pre-requisites:
 * The [Cloudlet Client](https://github.com/SEI-AMS/cloudlet-client) app needs to be installed in the device.
-* If using USB, a USB cable is needed, as well as proper drivers installed on the cloudlet that can recognize the device/phone through USB.
+* If using USB, a USB cable is needed, as well as proper drivers installed on the cloudlet that can recognize the device/phone through USB. Also, USB debugging needs to be enabled on the phone.
 * If using Bluetooth, the cloudlet server needs to have a Bluetooth receiver (and of course, the device needs that as well).
 
 Procedure:
@@ -23,6 +23,6 @@ Procedure:
    * ONLY if using Bluetooth, open the Cloudlet Client app on the device, and go to the Bluetooth Pairing window ("Pairing Process" button). There, ensure that the "Is Discoverable" switch is turned on.
 1. If needed, click on the "Refresh" on the Cloudlet Manager button to allow the device to show up on the list.
 1. Click the the "Pair" button next to the device you want to pair.
-   * ONLY if using USB, it is like a prompt stating "Allow USB debugging" will show up on the phone. This has to be accepted with "Ok".
+   * ONLY if using USB, it is like a prompt stating "Allow USB debugging for this device?" will show up on the phone. This has to be accepted with "Ok".
 1. The pairing procedure will work between the cloudlet server and the device to set up credentials (ids, keys, Wi-Fi profiles) on both the device and the cloudlet, automatically. If everything is successful, the pairing procedure should finish and give a success message on the Cloudlet Manager.
    * NOTE: if Wi-Fi level security is not desired, the Wi-Fi profile that is generated on the phone for the SSID that was configured in the cloudlet should be deleted. If the SSID was not configured, the profile will be created for the default SSID, which probably won't affect anything, but that profile can still be removed from the phone. See [[Enabling Cloudlet Security]] for details on SSID configuration on the cloudlet.
