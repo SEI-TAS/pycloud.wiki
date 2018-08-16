@@ -26,3 +26,8 @@ Procedure:
    * ONLY if using USB, it is like a prompt stating "Allow USB debugging for this device?" will show up on the phone. This has to be accepted with "Ok".
 1. The pairing procedure will work between the cloudlet server and the device to set up credentials (ids, keys, Wi-Fi profiles) on both the device and the cloudlet, automatically. If everything is successful, the pairing procedure should finish and give a success message on the Cloudlet Manager.
    * NOTE: if Wi-Fi level security is not desired, the Wi-Fi profile that is generated on the phone for the SSID that was configured in the cloudlet should be deleted. If the SSID was not configured, the profile will be created for the default SSID, which probably won't affect anything, but that profile can still be removed from the phone. See [[Enabling Cloudlet Security]] for details on SSID configuration on the cloudlet.
+
+Some notes:
+ * After the time indicated for a device is reached, the pairing bond will expire, and future connection attempts from the deivice will fail (more specifically, API requests will be rejected).
+ * A device can be manually Un-Paired with the corresponding button.
+ * If a new Deployment is set, all paired devices will be unpaired.
