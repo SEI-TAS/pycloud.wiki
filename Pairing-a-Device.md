@@ -16,9 +16,9 @@ Pre-requisites:
 * If using Bluetooth, the cloudlet server needs to have a Bluetooth receiver (and of course, the device needs that as well).
 
 Procedure:
-1. On the Cloudlet Manger, go to the Paired Devices page, and ensure there is a valid Deployment set. If not, click on "Set/Reset Deployment"
-1. Click on Pair New Device
-1. Choose USB or Bluetooth
+1. On the Cloudlet Manger, go to the Paired Devices page, and ensure there is a valid Deployment set. If not, click on "Set/Reset Deployment".
+1. Click on "Pair New Device".
+1. Choose USB or Bluetooth.
    * ONLY if using USB, the USB cable needs to be plugged between the device and the cloudlet server.
    * ONLY if using Bluetooth, open the Cloudlet Client app on the device, and go to the Bluetooth Pairing window ("Pairing Process" button). There, ensure that the "Is Discoverable" switch is turned on.
 1. If needed, click on the "Refresh" on the Cloudlet Manager button to allow the device to show up on the list.
